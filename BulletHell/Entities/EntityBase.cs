@@ -34,7 +34,7 @@ public abstract class EntityBase(Vector2 position, Vector2 size, float rotation,
 
     public abstract void Update(GameTime gameTime);
 
-    public abstract void Draw(SpriteBatch _spriteBatch);
+    public abstract void Draw(SpriteBatch spriteBatch);
 
     public virtual void ProcessCollisions(CollisionWorld2D world) { }
 

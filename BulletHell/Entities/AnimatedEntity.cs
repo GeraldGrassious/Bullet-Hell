@@ -10,11 +10,10 @@ public abstract class AnimatedEntity(SpriteSheet spriteSheet, Vector2 position, 
     protected SpriteSheet SpriteSheet { get; } = spriteSheet;
     protected AnimatedSprite AnimatedSprite { get; } = new(spriteSheet);
 
-    public override void Draw(SpriteBatch _spriteBatch)
+    public override void Draw(SpriteBatch spriteBatch)
     {
         Vector2 scale = new(Size.X / AnimatedSprite.TextureRegion.Width, Size.Y / AnimatedSprite.TextureRegion.Height);
 
-        _spriteBatch.Draw(AnimatedSprite, AnimatedSprite.Origin * scale, Rotation, scale);
-
+        spriteBatch.Draw(AnimatedSprite, Position + AnimatedSprite.Origin * scale, Rotation, scale);
     }
 }

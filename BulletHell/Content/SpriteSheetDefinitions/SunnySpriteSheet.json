@@ -1,0 +1,60 @@
+{
+    "textures": [
+        {
+            "filename": "../SpriteSheets/SunnySpriteSheet.png",
+            "frames": {
+                "Up 0": {
+                    "frame": {"x": 32, "y": 96, "w": 20, "h": 32}
+                },
+
+                "Up 1": {
+                    "frame": {"x": 64, "y": 96, "w": 20, "h": 32}
+                },
+
+                "Up 2": {
+                    "frame": {"x": 0, "y": 96, "w": 20, "h": 32}
+                },
+
+                "Down 0": {
+                    "frame": {"x": 32, "y": 0, "w": 20, "h": 32}
+                },
+
+                "Down 1": {
+                    "frame": {"x": 64, "y": 0, "w": 20, "h": 32}
+                },
+
+                "Down 2": {
+                    "frame": {"x": 0, "y": 0, "w": 20, "h": 32}
+                },
+
+                "Left 0": {
+                    "frame": {"x": 32, "y": 32, "w": 20, "h": 32}
+                },
+
+                "Left 1": {
+                    "frame": {"x": 64, "y": 32, "w": 20, "h": 32}
+                },
+
+                "Left 2": {
+                    "frame": {"x": 0, "y": 32, "w": 20, "h": 32}
+                },
+
+                "Right 0": {
+                    "frame": {"x": 32, "y": 64, "w": 20, "h": 32}
+                },
+
+                "Right 1": {
+                    "frame": {"x": 64, "y": 64, "w": 20, "h": 32}
+                },
+
+                "Right 2": {
+                    "frame": {"x": 0, "y": 64, "w": 20, "h": 32}
+                }
+            }
+        }
+    ],
+    "meta": {
+        "dataformat": "monogame-extended",
+        "version": "1.2"
+    }
+}
