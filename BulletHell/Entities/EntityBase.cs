@@ -1,0 +1,41 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using MonoGame.Extended;
+using MonoGame.Extended.Collisions;
+
+namespace MonoGameLibrary.Entities;
+
+public abstract class EntityBase(Vector2 position, Vector2 size, float rotation, float movementSpeed, int id)
+{
+    // Collision Interface
+    protected sealed class RotatableCollisionActor(int id, Vector2 position, Vector2 size, float rotation) : ICollisionActor
+    {
+        public int Id { get; } = id;
+        public CollisionShape2D Shape { get; set; } = UpdateShape(position, size, rotation);
+
+        public static CollisionShape2D UpdateShape(Vector2 position, Vector2 size, float rotation)
+        {
+            OrientedBoundingBox2D boundingBox = OrientedBoundingBox2D.CreateFromRotation(
+                new Vector2(position.X + size.X / 2, position.Y + size.Y / 2),
+                rotation,
+                new Vector2(size.X / 2, size.Y / 2)
+            );
+
+            return new CollisionShape2D(boundingBox);
+        }
+    }
+
+    public Vector2 Position { get; set; } = position;
+    public Vector2 Center => new(Position.X + Size.X / 2, Position.Y + Size.Y / 2);
+    protected Vector2 Size { get; set; } = size;
+    protected float Rotation { get; set; } = rotation;
+    protected float MovementSpeed { get; } = movementSpeed;
+    protected RotatableCollisionActor CollisionActor { get; } = new(id, position, size, rotation);
+
+    public abstract void Update(GameTime gameTime);
+
+    public abstract void Draw(SpriteBatch _spriteBatch);
+
+    public virtual void ProcessCollisions(CollisionWorld2D world) { }
+
+}
