@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
 using MonoGame.Extended.Collisions;
 
-namespace MonoGameLibrary.Entities;
+namespace BulletHell.Entities;
 
 public abstract class EntityBase(Vector2 position, Vector2 size, float rotation, float movementSpeed, int id)
 {

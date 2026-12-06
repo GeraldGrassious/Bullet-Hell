@@ -1,9 +1,8 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using MonoGame.Extended.Animations;
 using MonoGame.Extended.Graphics;
 
-namespace MonoGameLibrary.Entities;
+namespace BulletHell.Entities;
 
 public abstract class AnimatedEntity(SpriteSheet spriteSheet, Vector2 position, Vector2 size, float rotation, float movementSpeed, int id) 
     : EntityBase(position, size, rotation, movementSpeed, id)
