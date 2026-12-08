@@ -2,12 +2,13 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Content;
 using MonoGame.Extended.Graphics;
 using System.Collections.Generic;
+using System;
 
 namespace BulletHell.Systems;
 
 public enum TextureNames
 {
-    
+    Enemy
 }
 
 public enum SpriteSheetNames 
@@ -17,20 +18,24 @@ public enum SpriteSheetNames
 
 public sealed class TextureManager
 {
-    private Texture2DAtlas _playerTextureAtlas;
-
     public Dictionary<TextureNames, Texture2D> Textures { get; } = [];
     public Dictionary<SpriteSheetNames, SpriteSheet> SpriteSheets { get; } = [];
 
     public void LoadContent(ContentManager content)
     {
-       _playerTextureAtlas = content.Load<Texture2DAtlas>("SpriteSheetDefinitions/SunnySpriteSheet");
-
-       SetUpDictionaries();
+        SetUpDictionaries(content);
+        AnimationDefiner.DefineAnimations(SpriteSheets);
     }
 
-    private void SetUpDictionaries()
+    private void SetUpDictionaries(ContentManager content)
     {
-        SpriteSheets.Add(SpriteSheetNames.Player, new("SpriteSheet/SunnySpriteSheet", _playerTextureAtlas));
+        // Textures
+        Textures.Add(TextureNames.Enemy, content.Load<Texture2D>("Textures/OntarioInternetCoverage"));
+
+        // Texture Atlases (for SpriteSheets)
+        var playerTextureAtlas = content.Load<Texture2DAtlas>("SpriteSheetDefinitions/SunnySpriteSheet");
+
+        // SpriteSheets
+        SpriteSheets.Add(SpriteSheetNames.Player, new("SpriteSheet/SunnySpriteSheet", playerTextureAtlas));
     }
 }

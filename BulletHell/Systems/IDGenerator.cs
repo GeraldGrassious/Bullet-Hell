@@ -1,6 +1,6 @@
 namespace BulletHell.Systems;
 
-public static class IDSystem
+public static class IDGenerator
 {
     private static int _nextID = 0;
 

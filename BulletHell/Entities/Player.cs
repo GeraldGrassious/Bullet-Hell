@@ -1,3 +1,4 @@
+using BulletHell.Extensions;
 using BulletHell.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
@@ -10,46 +11,13 @@ namespace BulletHell.Entities;
 
 public sealed class Player : AnimatedEntity
 {
-    private const float AnimationTime = 0.2f;
     private bool _facing_left = true;
     private bool _was_facing_left = true;
     private bool _was_moving = false;
 
-    public Player(SpriteSheet spriteSheet, Vector2 position, Vector2 size, float movementSpeed)
-        : base(spriteSheet, position, size, 0, movementSpeed, IDSystem.NextID())
+    public Player(SpriteSheet spriteSheet, Vector2 position, Vector2? size, float movementSpeed)
+        : base(spriteSheet, position, size, 0, movementSpeed, IDGenerator.NextID())
     {
-        TimeSpan timeSpan = TimeSpan.FromSeconds(AnimationTime);
-
-        spriteSheet.DefineAnimation("Idle Left", builder =>
-        {
-            builder.IsLooping(false)
-                .AddFrame("Left 0", timeSpan);
-        });
-
-        spriteSheet.DefineAnimation("Idle Right", builder =>
-        {
-            builder.IsLooping(false)
-                .AddFrame("Right 0", timeSpan);
-        });
-
-        spriteSheet.DefineAnimation("Walk Left", builder =>
-        {
-            builder.IsLooping(true)
-                .AddFrame("Left 1", timeSpan)
-                .AddFrame("Left 0", timeSpan)
-                .AddFrame("Left 2", timeSpan)
-                .AddFrame("Left 0", timeSpan);
-        });
-
-        spriteSheet.DefineAnimation("Walk Right", builder =>
-        {
-            builder.IsLooping(true)
-                .AddFrame("Right 1", timeSpan)
-                .AddFrame("Right 0", timeSpan)
-                .AddFrame("Right 2", timeSpan)
-                .AddFrame("Right 0", timeSpan);
-        });
-
         AnimatedSprite.SetAnimation("Idle Left");
     }
 
@@ -92,11 +60,7 @@ public sealed class Player : AnimatedEntity
             SetWalkingAnimation();
         }
 
-        float angle = amountToMove.ToAngle();
-        var (sin, cos) = MathF.SinCos(angle);
-
-        amountToMove.X *= MathF.Abs(sin);
-        amountToMove.Y *= MathF.Abs(cos);
+        amountToMove = amountToMove.NormalizeMovement();
         
         Position += amountToMove;
 

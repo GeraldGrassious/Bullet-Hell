@@ -12,9 +12,10 @@ namespace BulletHell;
 public class Game1 : Game
 {
     private GraphicsDeviceManager _graphics;
-    private SpriteBatch _spriteBatch;
-    private TextureManager _textureManager;
-    private Player _player;
+    private SpriteBatch _spriteBatch = null!;
+    private TextureManager _textureManager = null!;
+    private Player _player = null!;
+    private Enemy _enemy = null!;
 
     public Game1()
     {
@@ -38,7 +39,8 @@ public class Game1 : Game
         // TODO: use this.Content to load your game content here
         _textureManager.LoadContent(Content);
 
-        _player = new(_textureManager.SpriteSheets[SpriteSheetNames.Player], new(300, 300), new(32, 48), 200);
+        _player = new(_textureManager.SpriteSheets[SpriteSheetNames.Player], new(200, 200), null, 200);
+        _enemy = new(_textureManager.Textures[TextureNames.Enemy], new(200, 200), new(30, 30), 0, 50) { Target = _player };
     }
 
     protected override void Update(GameTime gameTime)
@@ -51,6 +53,7 @@ public class Game1 : Game
 
         // TODO: Add your update logic here
         _player.Update(gameTime);
+        _enemy.Update(gameTime);
 
         base.Update(gameTime);
     }
@@ -63,6 +66,7 @@ public class Game1 : Game
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
         _player.Draw(_spriteBatch);
+        _enemy.Draw(_spriteBatch);
 
         _spriteBatch.End();
 
