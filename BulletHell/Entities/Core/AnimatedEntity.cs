@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended.Graphics;
 
-namespace BulletHell.Entities;
+namespace BulletHell.Entities.Core;
 
 public abstract class AnimatedEntity(SpriteSheet spriteSheet, Vector2 position, Vector2? size, float rotation, float movementSpeed, int id) 
     : EntityBase(position, size ?? spriteSheet.TextureAtlas.GetRegion(0).Bounds.Dimensions, rotation, movementSpeed, id)

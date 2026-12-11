@@ -1,13 +1,13 @@
 using BulletHell.Extensions;
 using BulletHell.Systems;
+using BulletHell.Entities.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
 using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Input;
-using System;
 
-namespace BulletHell.Entities;
+namespace BulletHell.Entities.Player;
 
 public sealed class Player : AnimatedEntity
 {

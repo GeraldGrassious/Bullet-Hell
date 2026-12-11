@@ -1,0 +1,76 @@
+using System;
+using System.Collections.Generic;
+using BulletHell.Systems;
+using BulletHell.Entities.Core;
+using BulletHell.Entities.Projectiles;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using MonoGame.Extended;
+
+namespace BulletHell.Entities.Enemies;
+
+/// <summary>
+/// TEST ENEMY
+/// </summary>
+/// <param name="texture"></param>
+/// <param name="position"></param>
+/// <param name="size"></param>
+/// <param name="rotation"></param>
+/// <param name="movementSpeed"></param>
+public class Enemy(Texture2D texture, Texture2D projectileTexture, Vector2 position, Vector2? size, float rotation, float movementSpeed)
+    : Entity(texture, position, size, rotation, movementSpeed, IDGenerator.NextID())
+{
+    public EntityBase? Target { get; set; }
+    private readonly Texture2D _projectileTexture = projectileTexture;
+    private const float ShootCooldown = 2f;
+    private float _timeSinceShoot = 0f;
+    private List<EntityBase> _projectiles = [];
+
+    public override void Update(GameTime gameTime)
+    {
+        if (Target is null)
+        {
+            return;
+        }
+
+        float deltaTime = gameTime.GetElapsedSeconds();
+        float maxMoveDistance = MovementSpeed * deltaTime;
+
+        float xDifference = Target.Center.X - Center.X;
+        float yDifference = Target.Center.Y - Center.Y;
+        float distance = MathF.Sqrt(xDifference * xDifference + yDifference * yDifference);
+
+        float angle = MathF.Atan2(xDifference, yDifference);
+        
+        float distanceToMove = Math.Clamp(distance, -maxMoveDistance, maxMoveDistance);
+
+        (float sin, float cos) = MathF.SinCos(angle);
+
+        Position += new Vector2(distanceToMove * sin, distanceToMove * cos);
+
+        Rotation = -angle;
+
+        _timeSinceShoot += deltaTime;
+
+        if (_timeSinceShoot >= ShootCooldown)
+        {
+            _timeSinceShoot = 0;
+            _projectiles.Add(new Projectile(_projectileTexture, Center - new Vector2(10, 10), new(20, 20), angle, 100));
+        }
+
+        foreach (var projectile in _projectiles)
+        {
+            projectile.Update(gameTime);
+        }
+    }
+
+    public override void Draw(SpriteBatch spriteBatch)
+    {
+        base.Draw(spriteBatch);
+
+        foreach (var projectile in _projectiles)
+        {
+            projectile.Draw(spriteBatch);
+        }
+    }
+}

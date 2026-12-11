@@ -4,7 +4,8 @@ using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended.Input;
 using MonoGame.Extended;
 using BulletHell.Systems;
-using BulletHell.Entities;
+using BulletHell.Entities.Enemies;
+using BulletHell.Entities.Player;
 using MonoGame.Extended.Graphics;
 
 namespace BulletHell;
@@ -40,7 +41,7 @@ public class Game1 : Game
         _textureManager.LoadContent(Content);
 
         _player = new(_textureManager.SpriteSheets[SpriteSheetNames.Player], new(200, 200), null, 200);
-        _enemy = new(_textureManager.Textures[TextureNames.Enemy], new(200, 200), new(30, 30), 0, 50) { Target = _player };
+        _enemy = new(_textureManager.Textures[TextureNames.Enemy], _textureManager.Textures[TextureNames.Enemy], new(200, 200), new(30, 30), 0, 50) { Target = _player };
     }
 
     protected override void Update(GameTime gameTime)
