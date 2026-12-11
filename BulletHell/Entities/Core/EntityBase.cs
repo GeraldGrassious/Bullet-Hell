@@ -1,3 +1,4 @@
+using BulletHell.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
@@ -37,5 +38,10 @@ public abstract class EntityBase(Vector2 position, Vector2 size, float rotation,
     public abstract void Draw(SpriteBatch spriteBatch);
 
     public virtual void ProcessCollisions(CollisionWorld2D world) { }
+
+    public void AddToCollisionWorld(CollisionWorld2D world, LayerNames layerName)
+    {
+        world.Insert(CollisionActor, nameof(layerName));
+    }
 
 }

@@ -6,6 +6,7 @@ using BulletHell.Entities.Projectiles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
+using MonoGame.Extended.Collisions;
 
 namespace BulletHell.Entities.Enemies;
 
@@ -17,14 +18,15 @@ namespace BulletHell.Entities.Enemies;
 /// <param name="size"></param>
 /// <param name="rotation"></param>
 /// <param name="movementSpeed"></param>
-public class Enemy(Texture2D texture, Texture2D projectileTexture, Vector2 position, Vector2? size, float rotation, float movementSpeed)
+public class Enemy(Texture2D texture, Texture2D projectileTexture, Vector2 position, Vector2? size, float rotation, float movementSpeed, CollisionWorld2D? world)
     : Entity(texture, position, size, rotation, movementSpeed, IDGenerator.NextID())
 {
     public EntityBase? Target { get; set; }
-    private readonly Texture2D _projectileTexture = projectileTexture;
-    private const float ShootCooldown = 2f;
-    private float _timeSinceShoot = 0f;
-    private List<EntityBase> _projectiles = [];
+    // private readonly Texture2D _projectileTexture = projectileTexture;
+    // private const float ShootCooldown = 2f;
+    // private float _timeSinceShoot = 0f;
+    // private readonly List<EntityBase> _projectiles = [];
+    // private readonly CollisionWorld2D? _world = world;
 
     public override void Update(GameTime gameTime)
     {
@@ -50,27 +52,35 @@ public class Enemy(Texture2D texture, Texture2D projectileTexture, Vector2 posit
 
         Rotation = -angle;
 
-        _timeSinceShoot += deltaTime;
+        // _timeSinceShoot += deltaTime;
 
-        if (_timeSinceShoot >= ShootCooldown)
-        {
-            _timeSinceShoot = 0;
-            _projectiles.Add(new Projectile(_projectileTexture, Center - new Vector2(10, 10), new(20, 20), angle, 100));
-        }
+        // if (_timeSinceShoot >= ShootCooldown)
+        // {
+        //     _timeSinceShoot = 0;
 
-        foreach (var projectile in _projectiles)
-        {
-            projectile.Update(gameTime);
-        }
+        //     var projectile = new Projectile(_projectileTexture, Center - new Vector2(10, 10), new(20, 20), angle, 100);
+
+        //     if (_world is not null)
+        //     {
+        //         projectile.AddToCollisionWorld(_world, LayerNames.Projectiles);
+        //     }
+
+        //     _projectiles.Add(projectile);
+        // }
+
+        // foreach (var projectile in _projectiles)
+        // {
+        //     projectile.Update(gameTime);
+        // }
     }
 
-    public override void Draw(SpriteBatch spriteBatch)
-    {
-        base.Draw(spriteBatch);
+    // public override void Draw(SpriteBatch spriteBatch)
+    // {
+    //     base.Draw(spriteBatch);
 
-        foreach (var projectile in _projectiles)
-        {
-            projectile.Draw(spriteBatch);
-        }
-    }
+    //     foreach (var projectile in _projectiles)
+    //     {
+    //         projectile.Draw(spriteBatch);
+    //     }
+    // }
 }

@@ -7,6 +7,7 @@ using BulletHell.Systems;
 using BulletHell.Entities.Enemies;
 using BulletHell.Entities.Player;
 using MonoGame.Extended.Graphics;
+using MonoGame.Extended.Collisions;
 
 namespace BulletHell;
 
@@ -15,6 +16,7 @@ public class Game1 : Game
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch = null!;
     private TextureManager _textureManager = null!;
+    private CollisionWorld2D _collisionWorld = null!;
     private Player _player = null!;
     private Enemy _enemy = null!;
 
@@ -39,9 +41,13 @@ public class Game1 : Game
 
         // TODO: use this.Content to load your game content here
         _textureManager.LoadContent(Content);
+        _collisionWorld = CollisionWorldTools.CreateWorld();
 
         _player = new(_textureManager.SpriteSheets[SpriteSheetNames.Player], new(200, 200), null, 200);
-        _enemy = new(_textureManager.Textures[TextureNames.Enemy], _textureManager.Textures[TextureNames.Enemy], new(200, 200), new(30, 30), 0, 50) { Target = _player };
+        _enemy = new(_textureManager.Textures[TextureNames.Enemy], _textureManager.Textures[TextureNames.Enemy], new(200, 200), new(30, 30), 0, 50, _collisionWorld) { Target = _player };
+
+        _player.AddToCollisionWorld(_collisionWorld, LayerNames.Players);
+        _enemy.AddToCollisionWorld(_collisionWorld, LayerNames.Enemies);
     }
 
     protected override void Update(GameTime gameTime)
