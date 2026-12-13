@@ -1,3 +1,4 @@
+using System;
 using BulletHell.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -31,7 +32,7 @@ public abstract class EntityBase(Vector2 position, Vector2 size, float rotation,
     protected Vector2 Size { get; set; } = size;
     protected float Rotation { get; set; } = rotation;
     protected float MovementSpeed { get; } = movementSpeed;
-    protected RotatableCollisionActor CollisionActor { get; } = new(id, position, size, rotation);
+    protected RotatableCollisionActor CollisionActor { get; set; } = new(id, position, size, rotation);
 
     public abstract void Update(GameTime gameTime);
 
@@ -41,7 +42,7 @@ public abstract class EntityBase(Vector2 position, Vector2 size, float rotation,
 
     public void AddToCollisionWorld(CollisionWorld2D world, LayerNames layerName)
     {
-        world.Insert(CollisionActor, nameof(layerName));
+        world.Insert(CollisionActor, layerName.ToString());
     }
 
 }

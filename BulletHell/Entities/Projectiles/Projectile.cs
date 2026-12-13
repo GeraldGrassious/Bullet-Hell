@@ -8,8 +8,9 @@ using MonoGame.Extended;
 
 namespace BulletHell.Entities.Projectiles;
 
-public sealed class Projectile : Entity
+public sealed class Projectile : Entity, IProjectile
 {
+    public bool IsAlive { get; set; } = true;
     private readonly float _sin;
     private readonly float _cos;
 
@@ -30,10 +31,25 @@ public sealed class Projectile : Entity
         float maxMoveDistance = MovementSpeed * deltaTime;
 
         Position += new Vector2(maxMoveDistance * _sin, maxMoveDistance * _cos);
+        CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
+    }
+
+    public override void Draw(SpriteBatch spriteBatch)
+    {
+        base.Draw(spriteBatch);
+
+        spriteBatch.DrawBoundingBox(CollisionActor.Shape.BoundingBox, Color.Red);
     }
 
     public override void ProcessCollisions(CollisionWorld2D world)
     {
-        base.ProcessCollisions(world);
+        foreach (var actor in world.QueryCandidates(CollisionActor, nameof(LayerNames.Players)))
+        {
+            if (CollisionActor.Shape.Intersects(actor.Shape))
+            {
+                IsAlive = false;
+                break;
+            }
+        }
     }
 }

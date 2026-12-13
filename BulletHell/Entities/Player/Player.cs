@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
 using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Input;
+using Microsoft.Xna.Framework.Graphics;
 
 namespace BulletHell.Entities.Player;
 
@@ -68,6 +69,15 @@ public sealed class Player : AnimatedEntity
         _was_moving = amountToMove != Vector2.Zero;
 
         AnimatedSprite.Update(gameTime);
+
+        CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
+    }
+
+    public override void Draw(SpriteBatch spriteBatch)
+    {
+        base.Draw(spriteBatch);
+
+        spriteBatch.DrawBoundingBox(CollisionActor.Shape.BoundingBox, Color.Red);
     }
 
     private void SetIdleAnimation()

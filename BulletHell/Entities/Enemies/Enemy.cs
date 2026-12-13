@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using BulletHell.Systems;
 using BulletHell.Entities.Core;
 using BulletHell.Entities.Projectiles;
+using BulletHell.EntityComponents;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
@@ -18,10 +19,11 @@ namespace BulletHell.Entities.Enemies;
 /// <param name="size"></param>
 /// <param name="rotation"></param>
 /// <param name="movementSpeed"></param>
-public class Enemy(Texture2D texture, Texture2D projectileTexture, Vector2 position, Vector2? size, float rotation, float movementSpeed, CollisionWorld2D? world)
+public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 position, Vector2? size, float rotation, float movementSpeed, CollisionWorld2D? world)
     : Entity(texture, position, size, rotation, movementSpeed, IDGenerator.NextID())
 {
     public EntityBase? Target { get; set; }
+    private readonly ProjectileShooter<Projectile, Texture2D> _projectileShooter = new(projectileTexture ?? texture, new(20, 20), 100, 2f, world, LayerNames.Projectiles);
     // private readonly Texture2D _projectileTexture = projectileTexture;
     // private const float ShootCooldown = 2f;
     // private float _timeSinceShoot = 0f;
@@ -52,6 +54,12 @@ public class Enemy(Texture2D texture, Texture2D projectileTexture, Vector2 posit
 
         Rotation = -angle;
 
+        _projectileShooter.Update(gameTime);
+        _projectileShooter.TryShoot(Center - new Vector2(10, 10), angle);
+
+        CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
+
+
         // _timeSinceShoot += deltaTime;
 
         // if (_timeSinceShoot >= ShootCooldown)
@@ -74,13 +82,15 @@ public class Enemy(Texture2D texture, Texture2D projectileTexture, Vector2 posit
         // }
     }
 
-    // public override void Draw(SpriteBatch spriteBatch)
-    // {
-    //     base.Draw(spriteBatch);
+    public override void Draw(SpriteBatch spriteBatch)
+    {
+        base.Draw(spriteBatch);
 
-    //     foreach (var projectile in _projectiles)
-    //     {
-    //         projectile.Draw(spriteBatch);
-    //     }
-    // }
+        _projectileShooter.Draw(spriteBatch);
+    }
+
+    public override void ProcessCollisions(CollisionWorld2D world)
+    {
+        _projectileShooter.ProcessCollisions(world);
+    }
 }
