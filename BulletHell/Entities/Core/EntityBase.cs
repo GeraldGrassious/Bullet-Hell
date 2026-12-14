@@ -29,6 +29,11 @@ public abstract class EntityBase(Vector2 position, Vector2 size, float rotation,
 
     public Vector2 Position { get; set; } = position;
     public Vector2 Center => new(Position.X + Size.X / 2, Position.Y + Size.Y / 2);
+    public bool OutOfScreen 
+        => Position.X + Size.X < 0
+        || Position.X >= Constants.ScreenWidth
+        || Position.Y + Size.Y < 0
+        || Position.Y >= Constants.ScreenHeight;
     protected Vector2 Size { get; set; } = size;
     protected float Rotation { get; set; } = rotation;
     protected float MovementSpeed { get; } = movementSpeed;

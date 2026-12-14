@@ -15,70 +15,41 @@ public class ProjectileShooter<TProjectile, TDrawable>
     where TProjectile : EntityBase, IProjectile
     where TDrawable : class
 {
-    private readonly TDrawable _projectileDrawable;
-    private readonly Vector2 _size;
-    private readonly float _movementSpeed;
-    private readonly float _shootCooldown;
-    private readonly List<TProjectile> _projectiles = [];
-    private readonly CollisionWorld2D? _world;
-    private readonly LayerNames? _layerName;
-    private float _timeSinceShot = 0f;
+    public bool CanShoot => TimeSinceShot >= ShootCooldown;
+    protected readonly TDrawable ProjectileDrawable;
+    protected readonly Vector2 Size;
+    protected readonly float MovementSpeed;
+    protected readonly float ShootCooldown;
+    protected readonly List<TProjectile> Projectiles = [];
+    protected readonly CollisionWorld2D? World;
+    protected readonly LayerNames? LayerName;
+    protected float TimeSinceShot = 0f;
 
     public ProjectileShooter(TDrawable projectileDrawable, Vector2 size, float movementSpeed, float shootCooldown)
     {
-        _projectileDrawable = projectileDrawable;
-        _size = size;
-        _movementSpeed = movementSpeed;
-        _shootCooldown = shootCooldown;
-        _world = null;
-        _layerName = null;
+        ProjectileDrawable = projectileDrawable;
+        Size = size;
+        MovementSpeed = movementSpeed;
+        ShootCooldown = shootCooldown;
+        World = null;
+        LayerName = null;
     }
 
     public ProjectileShooter(TDrawable projectileDrawable, Vector2 size, float movementSpeed, float shootCooldown, CollisionWorld2D? world, LayerNames? layerName) 
         : this(projectileDrawable, size, movementSpeed, shootCooldown)
     {
-        _world = world;
-        _layerName = layerName;
+        World = world;
+        LayerName = layerName;
     }
 
-    public void Update(GameTime gameTime)
+    public virtual void TryShoot(Vector2 projectileTopleft, float rotation)
     {
-        float deltaTime = gameTime.GetElapsedSeconds();
-
-        _timeSinceShot += deltaTime;
-
-        foreach (var projectile in _projectiles)
-        {
-            projectile.Update(gameTime);
-        }
-    }
-
-    public void Draw(SpriteBatch spriteBatch)
-    {
-        foreach (var projectile in _projectiles)
-        {
-            projectile.Draw(spriteBatch);
-        }
-    }
-
-    public void ProcessCollisions(CollisionWorld2D world)
-    {
-        foreach (var projectile in _projectiles)
-        {
-            projectile.ProcessCollisions(world);
-        }
-
-        _projectiles.RemoveAll(x => !x.IsAlive);
-    }
-
-    public void TryShoot(Vector2 projectileTopleft, float rotation)
-    {
-        if (_timeSinceShot < _shootCooldown)
+        if (TimeSinceShot < ShootCooldown)
         {
             return;
         }
 
-        switch (_projectileDrawable)
+        switch (ProjectileDrawable)
         {
             case Texture2D projectileTexture:
                 AddToProjectiles(projectileTexture, projectileTopleft, rotation);
@@ -89,32 +60,67 @@ public class ProjectileShooter<TProjectile, TDrawable>
                 break;
         }
 
-        _timeSinceShot = 0;
+        TimeSinceShot = 0;
     }
 
-    private void AddToProjectiles(Texture2D drawable, Vector2 projectileTopleft, float rotation)
+    public void Update(GameTime gameTime)
     {
-        var projectile = (TProjectile)Activator.CreateInstance(typeof(TProjectile), drawable, projectileTopleft, _size, rotation, _movementSpeed)!;
-        _projectiles.Add(projectile!);
+        float deltaTime = gameTime.GetElapsedSeconds();
 
-        if (_world is null || _layerName is null)
+        TimeSinceShot += deltaTime;
+
+        foreach (var projectile in Projectiles)
+        {
+            projectile.Update(gameTime);
+        }
+    }
+
+    public void Draw(SpriteBatch spriteBatch)
+    {
+        foreach (var projectile in Projectiles)
+        {
+            projectile.Draw(spriteBatch);
+        }
+    }
+
+    public void ProcessCollisions(CollisionWorld2D world)
+    {
+        foreach (var projectile in Projectiles)
+        {
+            projectile.ProcessCollisions(world);
+
+            if (projectile.OutOfScreen)
+            {
+                projectile.IsAlive = false;
+            }
+        }
+
+        Projectiles.RemoveAll(x => !x.IsAlive);
+    }
+
+    protected void AddToProjectiles(Texture2D drawable, Vector2 projectileTopleft, float rotation)
+    {
+        var projectile = (TProjectile)Activator.CreateInstance(typeof(TProjectile), drawable, projectileTopleft, Size, rotation, MovementSpeed)!;
+        Projectiles.Add(projectile!);
+
+        if (World is null || LayerName is null)
         {
             return;
         }
 
-        projectile.AddToCollisionWorld(_world, _layerName.Value); 
+        projectile.AddToCollisionWorld(World, LayerName.Value); 
     }
 
-    private void AddToProjectiles(SpriteSheet drawable, Vector2 projectileTopleft, float rotation)
+    protected void AddToProjectiles(SpriteSheet drawable, Vector2 projectileTopleft, float rotation)
     {
-        var projectile = (TProjectile)Activator.CreateInstance(typeof(TProjectile), drawable, projectileTopleft, _size, rotation, _movementSpeed)!;
-        _projectiles.Add(projectile!);
+        var projectile = (TProjectile)Activator.CreateInstance(typeof(TProjectile), drawable, projectileTopleft, Size, rotation, MovementSpeed)!;
+        Projectiles.Add(projectile!);
 
-        if (_world is null || _layerName is null)
+        if (World is null || LayerName is null)
         {
             return;
         }
 
-        projectile.AddToCollisionWorld(_world, _layerName.Value); 
+        projectile.AddToCollisionWorld(World, LayerName.Value); 
     }
 }

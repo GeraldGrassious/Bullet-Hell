@@ -23,12 +23,8 @@ public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 posi
     : Entity(texture, position, size, rotation, movementSpeed, IDGenerator.NextID())
 {
     public EntityBase? Target { get; set; }
-    private readonly ProjectileShooter<Projectile, Texture2D> _projectileShooter = new(projectileTexture ?? texture, new(20, 20), 100, 2f, world, LayerNames.Projectiles);
-    // private readonly Texture2D _projectileTexture = projectileTexture;
-    // private const float ShootCooldown = 2f;
-    // private float _timeSinceShoot = 0f;
-    // private readonly List<EntityBase> _projectiles = [];
-    // private readonly CollisionWorld2D? _world = world;
+    private readonly CircularProjectileShooter<Projectile, Texture2D> _projectileShooter
+        = new(projectileTexture ?? texture, new(20, 20), 100, 2f, 67, world, LayerNames.Projectiles);
 
     public override void Update(GameTime gameTime)
     {
@@ -58,28 +54,6 @@ public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 posi
         _projectileShooter.TryShoot(Center - new Vector2(10, 10), angle);
 
         CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
-
-
-        // _timeSinceShoot += deltaTime;
-
-        // if (_timeSinceShoot >= ShootCooldown)
-        // {
-        //     _timeSinceShoot = 0;
-
-        //     var projectile = new Projectile(_projectileTexture, Center - new Vector2(10, 10), new(20, 20), angle, 100);
-
-        //     if (_world is not null)
-        //     {
-        //         projectile.AddToCollisionWorld(_world, LayerNames.Projectiles);
-        //     }
-
-        //     _projectiles.Add(projectile);
-        // }
-
-        // foreach (var projectile in _projectiles)
-        // {
-        //     projectile.Update(gameTime);
-        // }
     }
 
     public override void Draw(SpriteBatch spriteBatch)
