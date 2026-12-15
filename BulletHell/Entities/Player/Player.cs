@@ -7,11 +7,13 @@ using MonoGame.Extended;
 using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Input;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 
 namespace BulletHell.Entities.Player;
 
-public sealed class Player : AnimatedEntity
+public sealed class Player : AnimatedEntity, IDamageable
 {
+    public float Health { get; set; } = 100f;
     private bool _facing_left = true;
     private bool _was_facing_left = true;
     private bool _was_moving = false;
@@ -24,6 +26,11 @@ public sealed class Player : AnimatedEntity
 
     public override void Update(GameTime gameTime)
     {
+        // if (Health <= 0)
+        // {
+        //     throw new NullReferenceException($"Player has died. Current Health: { Health }");
+        // }
+
         float deltaTime = gameTime.GetElapsedSeconds();
 
         float moveDistance = MovementSpeed * deltaTime;

@@ -10,8 +10,14 @@ namespace BulletHell.Entities.Core;
 public abstract class EntityBase(Vector2 position, Vector2 size, float rotation, float movementSpeed, int id)
 {
     // Collision Interface
-    protected sealed class RotatableCollisionActor(int id, Vector2 position, Vector2 size, float rotation) : ICollisionActor
+    protected sealed class RotatableCollisionActor(int id, Vector2 position, Vector2 size, float rotation) 
+        : ICollisionActor
     {
+        // Set to null here cuz 
+        // it's given a value when added to the CollisionWorld
+        // The CollisionActor would never even be accessed
+        // Before it is added to the CollisionWorld
+        public EntityBase Entity { get; set; } = null!;
         public int Id { get; } = id;
         public CollisionShape2D Shape { get; set; } = UpdateShape(position, size, rotation);
 
@@ -47,6 +53,7 @@ public abstract class EntityBase(Vector2 position, Vector2 size, float rotation,
 
     public void AddToCollisionWorld(CollisionWorld2D world, LayerNames layerName)
     {
+        CollisionActor.Entity = this;
         world.Insert(CollisionActor, layerName.ToString());
     }
 

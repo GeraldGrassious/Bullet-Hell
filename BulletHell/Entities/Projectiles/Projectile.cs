@@ -11,6 +11,7 @@ namespace BulletHell.Entities.Projectiles;
 public sealed class Projectile : Entity, IProjectile
 {
     public bool IsAlive { get; set; } = true;
+    public float Damage { get; } = 10f;
     private readonly float _sin;
     private readonly float _cos;
 
@@ -47,9 +48,25 @@ public sealed class Projectile : Entity, IProjectile
         {
             if (CollisionActor.Shape.Intersects(actor.Shape))
             {
-                IsAlive = false;
+                DoCollisionProcessing(actor);
+
                 break;
             }
+        }
+    }
+
+    private void DoCollisionProcessing(ICollisionActor actor)
+    {
+        IsAlive = false;
+
+        if (actor is not RotatableCollisionActor playerActor)
+        {
+            return;
+        }
+
+        if (playerActor.Entity is IDamageable player)
+        {
+            player.Health -= Damage;
         }
     }
 }

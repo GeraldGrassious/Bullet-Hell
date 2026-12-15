@@ -2,5 +2,5 @@ namespace BulletHell.Entities.Core;
 
 public interface IDamageable
 {
-    int Health { get; set; }
+    public float Health { get; set; }
 }
