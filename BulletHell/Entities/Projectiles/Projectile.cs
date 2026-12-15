@@ -5,6 +5,7 @@ using BulletHell.Systems;
 using System;
 using MonoGame.Extended.Collisions;
 using MonoGame.Extended;
+using BulletHell.Entities.Tools;
 
 namespace BulletHell.Entities.Projectiles;
 
@@ -48,25 +49,10 @@ public sealed class Projectile : Entity, IProjectile
         {
             if (CollisionActor.Shape.Intersects(actor.Shape))
             {
-                DoCollisionProcessing(actor);
+                CollisionTools.TryProjectileDamageTarget(this, actor);
 
                 break;
             }
-        }
-    }
-
-    private void DoCollisionProcessing(ICollisionActor actor)
-    {
-        IsAlive = false;
-
-        if (actor is not RotatableCollisionActor playerActor)
-        {
-            return;
-        }
-
-        if (playerActor.Entity is IDamageable player)
-        {
-            player.Health -= Damage;
         }
     }
 }
