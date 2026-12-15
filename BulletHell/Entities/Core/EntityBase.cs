@@ -7,17 +7,14 @@ using MonoGame.Extended.Collisions;
 
 namespace BulletHell.Entities.Core;
 
-public abstract class EntityBase(Vector2 position, Vector2 size, float rotation, float movementSpeed, int id)
+public abstract class EntityBase
 {
     // Collision Interface
-    protected sealed class RotatableCollisionActor(int id, Vector2 position, Vector2 size, float rotation) 
+    protected sealed class RotatableCollisionActor(EntityBase entity, int id, Vector2 position, Vector2 size, float rotation) 
         : ICollisionActor
     {
-        // Set to null here cuz 
-        // it's given a value when added to the CollisionWorld
-        // The CollisionActor would never even be accessed
-        // Before it is added to the CollisionWorld
-        public EntityBase Entity { get; set; } = null!;
+
+        public EntityBase Entity { get; } = entity;
         public int Id { get; } = id;
         public CollisionShape2D Shape { get; set; } = UpdateShape(position, size, rotation);
 
@@ -33,17 +30,26 @@ public abstract class EntityBase(Vector2 position, Vector2 size, float rotation,
         }
     }
 
-    public Vector2 Position { get; set; } = position;
+    public Vector2 Position { get; set; }
     public Vector2 Center => new(Position.X + Size.X / 2, Position.Y + Size.Y / 2);
     public bool OutOfScreen 
         => Position.X + Size.X < 0
         || Position.X >= Constants.ScreenWidth
         || Position.Y + Size.Y < 0
         || Position.Y >= Constants.ScreenHeight;
-    protected Vector2 Size { get; set; } = size;
-    protected float Rotation { get; set; } = rotation;
-    protected float MovementSpeed { get; } = movementSpeed;
-    protected RotatableCollisionActor CollisionActor { get; set; } = new(id, position, size, rotation);
+    protected Vector2 Size { get; set; }
+    protected float Rotation { get; set; }
+    protected float MovementSpeed { get; }
+    protected RotatableCollisionActor CollisionActor { get; set; }
+
+    public EntityBase(Vector2 position, Vector2 size, float rotation, float movementSpeed, int id)
+    {
+        Position = position;
+        Size = size;
+        MovementSpeed = movementSpeed;
+
+        CollisionActor = new(this, id, position, size, rotation);
+    }
 
     public abstract void Update(GameTime gameTime);
 
@@ -53,7 +59,6 @@ public abstract class EntityBase(Vector2 position, Vector2 size, float rotation,
 
     public void AddToCollisionWorld(CollisionWorld2D world, LayerNames layerName)
     {
-        CollisionActor.Entity = this;
         world.Insert(CollisionActor, layerName.ToString());
     }
 
