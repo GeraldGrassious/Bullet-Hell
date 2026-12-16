@@ -15,9 +15,9 @@ public class ProjectileShooter<TProjectile, TDrawable>
     where TProjectile : EntityBase, IProjectile
     where TDrawable : class
 {
+    public Vector2 Size { get; }
     public bool CanShoot => TimeSinceShot >= ShootCooldown;
     protected readonly TDrawable ProjectileDrawable;
-    protected readonly Vector2 Size;
     protected readonly float MovementSpeed;
     protected readonly float ShootCooldown;
     protected readonly List<TProjectile> Projectiles = [];

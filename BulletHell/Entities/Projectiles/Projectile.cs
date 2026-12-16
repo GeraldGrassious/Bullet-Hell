@@ -24,7 +24,7 @@ public sealed class Projectile : Entity, IProjectile
         _sin = sin;
         _cos = cos;
 
-        Rotation = -rotation;
+        Rotation = rotation;
     }
 
     public override void Update(GameTime gameTime)
@@ -32,7 +32,7 @@ public sealed class Projectile : Entity, IProjectile
         float deltaTime = gameTime.GetElapsedSeconds();
         float maxMoveDistance = MovementSpeed * deltaTime;
 
-        Position += new Vector2(maxMoveDistance * _sin, maxMoveDistance * _cos);
+        Position += new Vector2(maxMoveDistance * _cos, maxMoveDistance * _sin);
         CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
     }
 

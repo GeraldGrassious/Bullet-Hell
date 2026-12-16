@@ -24,7 +24,7 @@ public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 posi
 {
     public EntityBase? Target { get; set; }
     private readonly CircularProjectileShooter<Projectile, Texture2D> _projectileShooter
-        = new(projectileTexture ?? texture, new(20, 20), 100, 2f, 67, world, LayerNames.Projectiles);
+        = new(projectileTexture ?? texture, new(20, 20), 100, 2f, 8, world, LayerNames.Projectiles);
 
     public override void Update(GameTime gameTime)
     {
@@ -40,15 +40,15 @@ public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 posi
         float yDifference = Target.Center.Y - Center.Y;
         float distance = MathF.Sqrt(xDifference * xDifference + yDifference * yDifference);
 
-        float angle = MathF.Atan2(xDifference, yDifference);
+        float angle = MathF.Atan2(yDifference, xDifference);
         
         float distanceToMove = Math.Clamp(distance, -maxMoveDistance, maxMoveDistance);
 
         (float sin, float cos) = MathF.SinCos(angle);
 
-        Position += new Vector2(distanceToMove * sin, distanceToMove * cos);
+        Position += new Vector2(distanceToMove * cos, distanceToMove * sin);
 
-        Rotation = -angle;
+        Rotation = angle;
 
         _projectileShooter.Update(gameTime);
         _projectileShooter.TryShoot(Center - new Vector2(10, 10), angle);

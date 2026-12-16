@@ -7,7 +7,9 @@ using MonoGame.Extended;
 using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Input;
 using Microsoft.Xna.Framework.Graphics;
+using BulletHell.Entities.Projectiles;
 using System;
+using BulletHell.EntityComponents;
 
 namespace BulletHell.Entities.Player;
 
@@ -17,10 +19,12 @@ public sealed class Player : AnimatedEntity, IDamageable
     private bool _facing_left = true;
     private bool _was_facing_left = true;
     private bool _was_moving = false;
+    private ProjectileShooter<Projectile, Texture2D> _projectileShooter;
 
     public Player(SpriteSheet spriteSheet, Vector2 position, Vector2? size, float movementSpeed)
         : base(spriteSheet, position, size, 0, movementSpeed, IDGenerator.NextID())
     {
+        _projectileShooter = new(spriteSheet.TextureAtlas[0].Texture, new(30, 30), 300, 1.5f);
         AnimatedSprite.SetAnimation("Idle Left");
     }
 
@@ -78,11 +82,28 @@ public sealed class Player : AnimatedEntity, IDamageable
         AnimatedSprite.Update(gameTime);
 
         CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
+
+        _projectileShooter.Update(gameTime);
+
+        if (MouseExtended.GetState().IsButtonDown(MouseButton.Left))
+        {
+            if (!_projectileShooter.CanShoot)
+            {
+                return;
+            }
+
+            Vector2 difference = MouseExtended.GetState().Position.ToVector2() - Position;
+            float angle = MathF.Atan2(difference.Y, difference.X);
+
+            _projectileShooter.TryShoot(Center - _projectileShooter.Size / 2, angle);
+        }
     }
 
     public override void Draw(SpriteBatch spriteBatch)
     {
         base.Draw(spriteBatch);
+
+        _projectileShooter.Draw(spriteBatch);
 
         spriteBatch.DrawBoundingBox(CollisionActor.Shape.BoundingBox, Color.Red);
     }
