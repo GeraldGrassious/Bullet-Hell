@@ -32,28 +32,35 @@ public sealed class CircularProjectileShooter<TProjectile, TDrawable> : Projecti
         _rotationPerRound = 2 * MathF.PI / amountOfShots; 
     }
 
-    public override void TryShoot(Vector2 projectileTopleft, float rotation)
+    public override void TryShoot(Vector2 projectileTopleft, float rotation, LayerNames targetLayer)
     {
         if (TimeSinceShot < ShootCooldown)
         {
             return;
         }
 
+        TProjectile[] newProjectiles = new TProjectile[_amountOfShots];
+
         switch (ProjectileDrawable)
         {
             case Texture2D projectileTexture:
                 for (int i = 0; i < _amountOfShots; i++)
                 { 
-                    AddToProjectiles(projectileTexture, projectileTopleft, _rotationPerRound * i);
+                    newProjectiles[i] = CreateProjectile(projectileTexture, projectileTopleft, _rotationPerRound * i);
                 }
                 break;
 
             case SpriteSheet projectileSpriteSheet:
                 for (int i = 0; i < _amountOfShots; i++)
                 { 
-                    AddToProjectiles(projectileSpriteSheet, projectileTopleft, _rotationPerRound * i);
+                    newProjectiles[i] = CreateProjectile(projectileSpriteSheet, projectileTopleft, _rotationPerRound * i);
                 }
                 break;
+        }
+
+        foreach (var newProjectile in newProjectiles)
+        {
+            ConfigureNewProjectile(newProjectile, targetLayer);
         }
 
         TimeSinceShot = 0;

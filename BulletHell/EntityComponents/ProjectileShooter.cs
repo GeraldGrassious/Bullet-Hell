@@ -42,23 +42,27 @@ public class ProjectileShooter<TProjectile, TDrawable>
         LayerName = layerName;
     }
 
-    public virtual void TryShoot(Vector2 projectileTopleft, float rotation)
+    public virtual void TryShoot(Vector2 projectileTopleft, float rotation, LayerNames targetLayer)
     {
         if (TimeSinceShot < ShootCooldown)
         {
             return;
         }
 
+        TProjectile? newProjectile = null;
+
         switch (ProjectileDrawable)
         {
             case Texture2D projectileTexture:
-                AddToProjectiles(projectileTexture, projectileTopleft, rotation);
+                newProjectile = CreateProjectile(projectileTexture, projectileTopleft, rotation);
                 break;
 
             case SpriteSheet projectileSpriteSheet:
-                AddToProjectiles(projectileSpriteSheet, projectileTopleft, rotation);
+                newProjectile = CreateProjectile(projectileSpriteSheet, projectileTopleft, rotation);
                 break;
         }
+
+        ConfigureNewProjectile(newProjectile, targetLayer);
 
         TimeSinceShot = 0;
     }
@@ -98,29 +102,38 @@ public class ProjectileShooter<TProjectile, TDrawable>
         Projectiles.RemoveAll(x => !x.IsAlive);
     }
 
-    protected void AddToProjectiles(Texture2D drawable, Vector2 projectileTopleft, float rotation)
+    protected TProjectile CreateProjectile(Texture2D drawable, Vector2 projectileTopleft, float rotation)
     {
         var projectile = (TProjectile)Activator.CreateInstance(typeof(TProjectile), drawable, projectileTopleft, Size, rotation, MovementSpeed)!;
-        Projectiles.Add(projectile!);
 
-        if (World is null || LayerName is null)
-        {
-            return;
-        }
-
-        projectile.AddToCollisionWorld(World, LayerName.Value); 
+        return projectile; 
     }
 
-    protected void AddToProjectiles(SpriteSheet drawable, Vector2 projectileTopleft, float rotation)
+    protected TProjectile CreateProjectile(SpriteSheet drawable, Vector2 projectileTopleft, float rotation)
     {
         var projectile = (TProjectile)Activator.CreateInstance(typeof(TProjectile), drawable, projectileTopleft, Size, rotation, MovementSpeed)!;
-        Projectiles.Add(projectile!);
 
-        if (World is null || LayerName is null)
+        return projectile; 
+    }
+
+    protected void ConfigureNewProjectile(TProjectile? newProjectile, LayerNames targetLayer)
+    {
+        if (newProjectile is null)
         {
+            Console.WriteLine("Projectile is null");
             return;
         }
 
-        projectile.AddToCollisionWorld(World, LayerName.Value); 
+        newProjectile.TargetLayer = targetLayer;
+
+        Projectiles.Add(newProjectile);
+
+        if (World is null || LayerName is null)
+        {
+            Console.WriteLine("World or Layer is null");
+            return;
+        }
+
+        newProjectile.AddToCollisionWorld(World, LayerName.Value); 
     }
 }

@@ -10,6 +10,7 @@ using Microsoft.Xna.Framework.Graphics;
 using BulletHell.Entities.Projectiles;
 using System;
 using BulletHell.EntityComponents;
+using MonoGame.Extended.Collisions;
 
 namespace BulletHell.Entities.Player;
 
@@ -19,12 +20,12 @@ public sealed class Player : AnimatedEntity, IDamageable
     private bool _facing_left = true;
     private bool _was_facing_left = true;
     private bool _was_moving = false;
-    private ProjectileShooter<Projectile, Texture2D> _projectileShooter;
+    private readonly ProjectileShooter<Projectile, Texture2D> _projectileShooter;
 
-    public Player(SpriteSheet spriteSheet, Vector2 position, Vector2? size, float movementSpeed)
+    public Player(SpriteSheet spriteSheet, Vector2 position, Vector2? size, float movementSpeed, CollisionWorld2D? world)
         : base(spriteSheet, position, size, 0, movementSpeed, IDGenerator.NextID())
     {
-        _projectileShooter = new(spriteSheet.TextureAtlas[0].Texture, new(30, 30), 300, 1.5f);
+        _projectileShooter = new(spriteSheet.TextureAtlas[0].Texture, new(30, 30), 300, 1.5f, world, LayerNames.Projectiles);
         AnimatedSprite.SetAnimation("Idle Left");
     }
 
@@ -95,7 +96,7 @@ public sealed class Player : AnimatedEntity, IDamageable
             Vector2 difference = MouseExtended.GetState().Position.ToVector2() - Position;
             float angle = MathF.Atan2(difference.Y, difference.X);
 
-            _projectileShooter.TryShoot(Center - _projectileShooter.Size / 2, angle);
+            _projectileShooter.TryShoot(Center - _projectileShooter.Size / 2, angle, LayerNames.Enemies);
         }
     }
 
@@ -106,6 +107,11 @@ public sealed class Player : AnimatedEntity, IDamageable
         _projectileShooter.Draw(spriteBatch);
 
         spriteBatch.DrawBoundingBox(CollisionActor.Shape.BoundingBox, Color.Red);
+    }
+
+    public override void ProcessCollisions(CollisionWorld2D world)
+    {
+        _projectileShooter.ProcessCollisions(world);
     }
 
     private void SetIdleAnimation()

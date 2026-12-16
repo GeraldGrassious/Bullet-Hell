@@ -47,7 +47,7 @@ public class Game1 : Game
         _textureManager.LoadContent(Content);
         _collisionWorld = CollisionWorldTools.CreateWorld();
 
-        _player = new(_textureManager.SpriteSheets[SpriteSheetNames.Player], new(200, 200), null, 200);
+        _player = new(_textureManager.SpriteSheets[SpriteSheetNames.Player], new(200, 200), null, 200, _collisionWorld);
         _enemy = new(_textureManager.Textures[TextureNames.Enemy], null, new(500, 500), new(30, 30), 0, 50, _collisionWorld) { Target = _player };
 
         _player.AddToCollisionWorld(_collisionWorld, LayerNames.Players);

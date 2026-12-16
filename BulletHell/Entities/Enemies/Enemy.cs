@@ -20,8 +20,9 @@ namespace BulletHell.Entities.Enemies;
 /// <param name="rotation"></param>
 /// <param name="movementSpeed"></param>
 public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 position, Vector2? size, float rotation, float movementSpeed, CollisionWorld2D? world)
-    : Entity(texture, position, size, rotation, movementSpeed, IDGenerator.NextID())
+    : Entity(texture, position, size, rotation, movementSpeed, IDGenerator.NextID()), IDamageable
 {
+    public float Health { get; set; } = 30f;
     public EntityBase? Target { get; set; }
     private readonly CircularProjectileShooter<Projectile, Texture2D> _projectileShooter
         = new(projectileTexture ?? texture, new(20, 20), 100, 2f, 8, world, LayerNames.Projectiles);
@@ -51,7 +52,7 @@ public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 posi
         Rotation = angle;
 
         _projectileShooter.Update(gameTime);
-        _projectileShooter.TryShoot(Center - new Vector2(10, 10), angle);
+        _projectileShooter.TryShoot(Center - new Vector2(10, 10), angle, LayerNames.Players);
 
         CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
     }
@@ -61,6 +62,7 @@ public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 posi
         base.Draw(spriteBatch);
 
         _projectileShooter.Draw(spriteBatch);
+        spriteBatch.DrawBoundingBox(CollisionActor.Shape.BoundingBox, Color.Red);
     }
 
     public override void ProcessCollisions(CollisionWorld2D world)

@@ -13,6 +13,7 @@ public sealed class Projectile : Entity, IProjectile
 {
     public bool IsAlive { get; set; } = true;
     public float Damage { get; } = 10f;
+    public LayerNames TargetLayer { get; set; }
     private readonly float _sin;
     private readonly float _cos;
 
@@ -45,7 +46,7 @@ public sealed class Projectile : Entity, IProjectile
 
     public override void ProcessCollisions(CollisionWorld2D world)
     {
-        foreach (var actor in world.QueryCandidates(CollisionActor, nameof(LayerNames.Players)))
+        foreach (var actor in world.QueryCandidates(CollisionActor, TargetLayer.ToString()))
         {
             if (CollisionActor.Shape.Intersects(actor.Shape))
             {
