@@ -32,7 +32,7 @@ public abstract class EntityBase
 
     public abstract void Update(GameTime gameTime);
 
-    public abstract void Draw(SpriteBatch spriteBatch);
+    public abstract void Draw(SpriteBatch spriteBatch, float alpha = 1f);
 
     public virtual void ProcessCollisions(CollisionWorld2D world) { }
 

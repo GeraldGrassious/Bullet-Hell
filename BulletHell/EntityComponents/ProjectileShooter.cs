@@ -83,7 +83,9 @@ public class ProjectileShooter<TProjectile, TDrawable>
     {
         foreach (var projectile in Projectiles)
         {
-            projectile.Draw(spriteBatch);
+            float alpha = projectile.LifeTimer <= 1 ? projectile.LifeTimer : 1f;
+
+            projectile.Draw(spriteBatch, alpha);
         }
     }
 
@@ -93,10 +95,10 @@ public class ProjectileShooter<TProjectile, TDrawable>
         {
             projectile.ProcessCollisions(world);
 
-            if (projectile.OutOfScreen)
-            {
-                projectile.IsAlive = false;
-            }
+            // if (projectile.OutOfScreen)
+            // {
+            //     projectile.IsAlive = false;
+            // }
         }
 
         Projectiles.RemoveAll(x => !x.IsAlive);

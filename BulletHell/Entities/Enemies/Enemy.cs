@@ -57,9 +57,9 @@ public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 posi
         CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
     }
 
-    public override void Draw(SpriteBatch spriteBatch)
+    public override void Draw(SpriteBatch spriteBatch, float alpha = 1f)
     {
-        base.Draw(spriteBatch);
+        base.Draw(spriteBatch, alpha);
 
         _projectileShooter.Draw(spriteBatch);
         spriteBatch.DrawBoundingBox(CollisionActor.Shape.BoundingBox, Color.Red);

@@ -6,7 +6,7 @@ using MonoGame.Extended;
 using BulletHell.Systems;
 using BulletHell.Entities.Enemies;
 using BulletHell.Entities.Player;
-using MonoGame.Extended.Graphics;
+using MonoGame.Extended.ViewportAdapters;
 using MonoGame.Extended.Collisions;
 using System;
 
@@ -18,6 +18,7 @@ public class Game1 : Game
     private SpriteBatch _spriteBatch = null!;
     private TextureManager _textureManager = null!;
     private CollisionWorld2D _collisionWorld = null!;
+    private OrthographicCamera _camera = null!;
     private Player _player = null!;
     private Enemy _enemy = null!;
 
@@ -34,6 +35,11 @@ public class Game1 : Game
     protected override void Initialize()
     {
         // TODO: Add your initialization logic here
+        _textureManager = new();
+        _collisionWorld = CollisionWorldTools.CreateWorld();
+
+        var viewportAdapter = new BoxingViewportAdapter(Window, GraphicsDevice, Constants.ScreenWidth, Constants.ScreenHeight);
+        _camera = new OrthographicCamera(viewportAdapter);
 
         base.Initialize();
     }
@@ -41,11 +47,9 @@ public class Game1 : Game
     protected override void LoadContent()
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
-        _textureManager = new();
 
         // TODO: use this.Content to load your game content here
         _textureManager.LoadContent(Content);
-        _collisionWorld = CollisionWorldTools.CreateWorld();
 
         _player = new(_textureManager.SpriteSheets[SpriteSheetNames.Player], new(200, 200), null, 200, _collisionWorld);
         _enemy = new(_textureManager.Textures[TextureNames.Enemy], null, new(500, 500), new(30, 30), 0, 50, _collisionWorld) { Target = _player };
@@ -71,6 +75,8 @@ public class Game1 : Game
         _player.ProcessCollisions(_collisionWorld);
         _enemy.ProcessCollisions(_collisionWorld);
 
+        _camera.Position = Vector2.Lerp(_camera.Position, _player.Center - new Vector2(Constants.ScreenWidth, Constants.ScreenHeight) / 2, 6f * gameTime.GetElapsedSeconds());
+
         base.Update(gameTime);
     }
 
@@ -79,7 +85,7 @@ public class Game1 : Game
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
         // TODO: Add your drawing code here
-        _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _camera.GetViewMatrix());
 
         _player.Draw(_spriteBatch);
         _enemy.Draw(_spriteBatch);

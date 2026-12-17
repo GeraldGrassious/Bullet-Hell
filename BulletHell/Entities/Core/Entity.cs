@@ -9,7 +9,7 @@ public abstract class Entity(Texture2D texture, Vector2 position, Vector2? size,
 {
     protected Texture2D Texture { get; } = texture;
 
-    public override void Draw(SpriteBatch spriteBatch)
+    public override void Draw(SpriteBatch spriteBatch, float alpha = 1)
     {
         Vector2 origin = Texture.Origin;  // origin in local space coordinates (texture bounds)
         Vector2 scale = new(Size.X / Texture.Bounds.Width, Size.Y / Texture.Bounds.Height);
@@ -19,7 +19,7 @@ public abstract class Entity(Texture2D texture, Vector2 position, Vector2? size,
             Texture,
             Position + (origin * scale), 
             null, 
-            Color.White, 
+            Color.White * alpha, 
             Rotation, 
             origin, 
             scale, 
