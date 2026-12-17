@@ -18,6 +18,7 @@ public class Game1 : Game
     private SpriteBatch _spriteBatch = null!;
     private TextureManager _textureManager = null!;
     private CollisionWorld2D _collisionWorld = null!;
+    private BoxingViewportAdapter _viewportAdapter = null!;
     private OrthographicCamera _camera = null!;
     private Player _player = null!;
     private Enemy _enemy = null!;
@@ -28,8 +29,11 @@ public class Game1 : Game
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
 
-        _graphics.PreferredBackBufferWidth = Constants.ScreenWidth;
-        _graphics.PreferredBackBufferHeight = Constants.ScreenHeight;
+        _graphics.PreferredBackBufferWidth = ScreenInfo.Width;
+        _graphics.PreferredBackBufferHeight = ScreenInfo.Height;
+
+        Window.AllowUserResizing = true;
+        // Window.ClientSizeChanged += OnResize;
     }
 
     protected override void Initialize()
@@ -38,8 +42,10 @@ public class Game1 : Game
         _textureManager = new();
         _collisionWorld = CollisionWorldTools.CreateWorld();
 
-        var viewportAdapter = new BoxingViewportAdapter(Window, GraphicsDevice, Constants.ScreenWidth, Constants.ScreenHeight);
-        _camera = new OrthographicCamera(viewportAdapter);
+        _viewportAdapter = new(Window, GraphicsDevice, ScreenInfo.Width, ScreenInfo.Height);
+        _camera = new OrthographicCamera(_viewportAdapter);
+
+        ScreenInfo.Camera = _camera;
 
         base.Initialize();
     }
@@ -75,7 +81,12 @@ public class Game1 : Game
         _player.ProcessCollisions(_collisionWorld);
         _enemy.ProcessCollisions(_collisionWorld);
 
-        _camera.Position = Vector2.Lerp(_camera.Position, _player.Center - new Vector2(Constants.ScreenWidth, Constants.ScreenHeight) / 2, 6f * gameTime.GetElapsedSeconds());
+        float t = 1 - MathF.Exp(-5f * gameTime.GetElapsedSeconds());  // Creates an easing effect
+        _camera.Position = Vector2.Lerp(
+            _camera.Position, 
+            _player.Center - new Vector2(ScreenInfo.Width, ScreenInfo.Height) / 2, 
+            t
+        );
 
         base.Update(gameTime);
     }

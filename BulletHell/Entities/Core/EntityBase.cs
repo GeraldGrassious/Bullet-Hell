@@ -13,9 +13,9 @@ public abstract class EntityBase
     public Vector2 Center => new(Position.X + Size.X / 2, Position.Y + Size.Y / 2);
     public bool OutOfScreen 
         => Position.X + Size.X < 0
-        || Position.X >= Constants.ScreenWidth
+        || Position.X >= ScreenInfo.Width
         || Position.Y + Size.Y < 0
-        || Position.Y >= Constants.ScreenHeight;
+        || Position.Y >= ScreenInfo.Height;
     protected Vector2 Size { get; set; }
     protected float Rotation { get; set; }
     protected float MovementSpeed { get; }
