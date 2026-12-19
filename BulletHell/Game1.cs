@@ -21,7 +21,7 @@ public class Game1 : Game
     private BoxingViewportAdapter _viewportAdapter = null!;
     private OrthographicCamera _camera = null!;
     private Player _player = null!;
-    private Enemy _enemy = null!;
+    private EnemyManager _enemyManager = null!;
 
     public Game1()
     {
@@ -58,10 +58,9 @@ public class Game1 : Game
         _textureManager.LoadContent(Content);
 
         _player = new(_textureManager.SpriteSheets[SpriteSheetNames.Player], new(200, 200), null, 200, _collisionWorld);
-        _enemy = new(_textureManager.Textures[TextureNames.Enemy], null, new(500, 500), new(30, 30), 0, 50, _collisionWorld) { Target = _player };
-
         _player.AddToCollisionWorld(_collisionWorld, LayerNames.Players);
-        _enemy.AddToCollisionWorld(_collisionWorld, LayerNames.Enemies);
+
+        _enemyManager = new(_player, _textureManager, _collisionWorld);
     }
 
     protected override void Update(GameTime gameTime)
@@ -74,12 +73,12 @@ public class Game1 : Game
 
         // TODO: Add your update logic here
         _player.Update(gameTime);
-        _enemy.Update(gameTime);
+        _enemyManager.Update(gameTime);
 
         _collisionWorld.RebuildDynamicLayers();
 
         _player.ProcessCollisions(_collisionWorld);
-        _enemy.ProcessCollisions(_collisionWorld);
+        _enemyManager.ProcessCollisions();
 
         float t = 1 - MathF.Exp(-5f * gameTime.GetElapsedSeconds());  // Creates an easing effect
         _camera.Position = Vector2.Lerp(
@@ -99,7 +98,7 @@ public class Game1 : Game
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _camera.GetViewMatrix());
 
         _player.Draw(_spriteBatch);
-        _enemy.Draw(_spriteBatch);
+        _enemyManager.Draw(_spriteBatch);
 
         _spriteBatch.End();
 

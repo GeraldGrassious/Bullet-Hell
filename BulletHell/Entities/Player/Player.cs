@@ -25,7 +25,7 @@ public sealed class Player : AnimatedEntity, IDamageable
     public Player(SpriteSheet spriteSheet, Vector2 position, Vector2? size, float movementSpeed, CollisionWorld2D? world)
         : base(spriteSheet, position, size, 0, movementSpeed, IDGenerator.NextID())
     {
-        _projectileShooter = new(spriteSheet.TextureAtlas[0].Texture, new(30, 30), 300, 1.5f, world, LayerNames.Projectiles);
+        _projectileShooter = new(spriteSheet.TextureAtlas[0].Texture, new(30, 30), 300, 0.25f, world, LayerNames.Projectiles);
         AnimatedSprite.SetAnimation("Idle Left");
     }
 

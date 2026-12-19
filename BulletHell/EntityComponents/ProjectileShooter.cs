@@ -16,6 +16,7 @@ public class ProjectileShooter<TProjectile, TDrawable>
     where TDrawable : class
 {
     public Vector2 Size { get; }
+    public int ProjectileAmount => Projectiles.Count;
     public bool CanShoot => TimeSinceShot >= ShootCooldown;
     protected readonly TDrawable ProjectileDrawable;
     protected readonly float MovementSpeed;

@@ -20,15 +20,22 @@ namespace BulletHell.Entities.Enemies;
 /// <param name="rotation"></param>
 /// <param name="movementSpeed"></param>
 public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 position, Vector2? size, float rotation, float movementSpeed, CollisionWorld2D? world)
-    : Entity(texture, position, size, rotation, movementSpeed, IDGenerator.NextID()), IDamageable
+    : Entity(texture, position, size, rotation, movementSpeed, IDGenerator.NextID()), IDamageable, IEnemy
 {
     public float Health { get; set; } = 30f;
+    public bool CanRemove() => Health <= 0 && _projectileShooter.ProjectileAmount == 0;
     public EntityBase? Target { get; set; }
     private readonly CircularProjectileShooter<Projectile, Texture2D> _projectileShooter
         = new(projectileTexture ?? texture, new(20, 20), 100, 2f, 8, world, LayerNames.Projectiles);
 
     public override void Update(GameTime gameTime)
     {
+        if (Health <= 0)
+        {
+            _projectileShooter.Update(gameTime);
+            return;
+        }
+
         if (Target is null)
         {
             return;
@@ -59,6 +66,12 @@ public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 posi
 
     public override void Draw(SpriteBatch spriteBatch, float alpha = 1f)
     {
+        if (Health <= 0)
+        {
+            _projectileShooter.Draw(spriteBatch);
+            return;
+        }
+
         base.Draw(spriteBatch, alpha);
 
         _projectileShooter.Draw(spriteBatch);
@@ -68,5 +81,21 @@ public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 posi
     public override void ProcessCollisions(CollisionWorld2D world)
     {
         _projectileShooter.ProcessCollisions(world);
+
+        if (!world.Contains(CollisionActor))
+        {
+            return;
+        }
+
+        if (Health <= 0)
+        {
+            world.Remove(CollisionActor);
+            return;
+        }
+
+        foreach (CollisionEvent2D collision in world.QueryCollisions(CollisionActor, nameof(LayerNames.Enemies)))
+        {
+            Position += collision.Result.MinimumTranslationVector;
+        }
     }
 }
