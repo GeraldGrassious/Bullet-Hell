@@ -93,7 +93,7 @@ public sealed class Player : AnimatedEntity, IDamageable
                 return;
             }
 
-            Vector2 difference = ScreenInfo.Camera.ScreenToWorld(MouseExtended.GetState().Position.ToVector2() - Position);
+            Vector2 difference = ScreenInfo.Camera.ScreenToWorld(MouseExtended.GetState().Position.ToVector2()) - Position;
             float angle = MathF.Atan2(difference.Y, difference.X);
 
             _projectileShooter.TryShoot(Center - _projectileShooter.Size / 2, angle, LayerNames.Enemies);
