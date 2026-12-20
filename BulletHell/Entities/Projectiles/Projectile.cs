@@ -17,8 +17,21 @@ public sealed class Projectile : Entity, IProjectile
     public float LifeTimer { get; set; } = 10f;
     public LayerNames TargetLayer { get; set; }
 
-    private readonly float _sin;
-    private readonly float _cos;
+    public override required float Rotation 
+    { 
+        get => base.Rotation; 
+        set 
+        {
+            base.Rotation = value;
+            (float sin, float cos) = MathF.SinCos(base.Rotation);
+
+            _sin = sin;
+            _cos = cos;
+        }
+    }
+
+    private float _sin;
+    private float _cos;
     // private float _alpha;
 
     public Projectile(Texture2D texture, Vector2 position, Vector2? size, float rotation, float movementSpeed)
@@ -28,11 +41,10 @@ public sealed class Projectile : Entity, IProjectile
 
         _sin = sin;
         _cos = cos;
-
-        // _alpha = 1f;
-
-        Rotation = rotation;
     }
+
+    public Projectile(Texture2D texture, Vector2 position, Vector2? size, float movementSpeed)
+        : base(texture, position, size, 0, movementSpeed, IDGenerator.NextID()) {}
 
     public override void Update(GameTime gameTime)
     {
@@ -43,11 +55,6 @@ public sealed class Projectile : Entity, IProjectile
         CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
 
         LifeTimer -= deltaTime;
-
-        // if (LifeTimer <= 1f)
-        // {
-        //     _alpha -= 1f * deltaTime;
-        // }
 
         if (LifeTimer <= 0)
         {

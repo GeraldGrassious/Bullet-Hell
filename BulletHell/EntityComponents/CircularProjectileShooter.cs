@@ -15,20 +15,18 @@ public sealed class CircularProjectileShooter<TProjectile> : ProjectileShooter<T
 {
     private readonly int _amountOfShots;
     private readonly float _rotationPerRound;
-    private readonly int _rotationArgumentIndex;
+    // private readonly int _rotationArgumentIndex;
 
-    public CircularProjectileShooter(float shootCooldown, int amountOfShots, int rotationArgumentIndex, CollisionWorld2D? world, LayerNames? layerName) 
+    public CircularProjectileShooter(float shootCooldown, int amountOfShots, CollisionWorld2D? world, LayerNames? layerName) 
         : base(shootCooldown, world, layerName)
     {
         _amountOfShots = amountOfShots;
 
         _rotationPerRound = 2 * MathF.PI / amountOfShots; 
-
-        _rotationArgumentIndex = rotationArgumentIndex;
     }
 
-    public CircularProjectileShooter(float shootCooldown, int amountOfShots, int rotationArgumentIndex) 
-        : this(shootCooldown, amountOfShots, rotationArgumentIndex, null, null) {}
+    public CircularProjectileShooter(float shootCooldown, int amountOfShots) 
+        : this(shootCooldown, amountOfShots, null, null) {}
 
 
     public override void TryShoot(LayerNames targetLayer, params object[] arguments)
@@ -38,29 +36,12 @@ public sealed class CircularProjectileShooter<TProjectile> : ProjectileShooter<T
             return;
         }
 
-        // TProjectile[] newProjectiles = new TProjectile[_amountOfShots];
-
-        // switch (ProjectileDrawable)
-        // {
-        //     case Texture2D projectileTexture:
-        //         for (int i = 0; i < _amountOfShots; i++)
-        //         { 
-        //             newProjectiles[i] = CreateProjectile(projectileTexture, projectileTopleft, _rotationPerRound * i);
-        //         }
-        //         break;
-
-        //     case SpriteSheet projectileSpriteSheet:
-        //         for (int i = 0; i < _amountOfShots; i++)
-        //         { 
-        //             newProjectiles[i] = CreateProjectile(projectileSpriteSheet, projectileTopleft, _rotationPerRound * i);
-        //         }
-        //         break;
-        // }
-
         for (int i = 0; i < _amountOfShots; i++)
         {
-            arguments[_rotationArgumentIndex] = i * _rotationPerRound;
             var newProjectile = (TProjectile)Activator.CreateInstance(typeof(TProjectile), arguments)!;
+
+            newProjectile.Rotation = i * _rotationPerRound;
+
             ConfigureNewProjectile(newProjectile, targetLayer);
 
             Projectiles.Add(newProjectile);

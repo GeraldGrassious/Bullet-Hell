@@ -27,7 +27,7 @@ public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 posi
     public EntityBase? Target { get; set; }
     private readonly Texture2D _projectileTexture = projectileTexture ?? texture;
     private readonly CircularProjectileShooter<Projectile> _projectileShooter
-        = new(2f, 8, 3, world, LayerNames.Projectiles);
+        = new(2f, 8, world, LayerNames.Projectiles);
 
     public override void Update(GameTime gameTime)
     {
@@ -60,7 +60,7 @@ public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 posi
         Rotation = angle;
 
         _projectileShooter.Update(gameTime);
-        _projectileShooter.TryShoot(LayerNames.Players, _projectileTexture, Center - new Vector2(15, 15), new Vector2(30, 30), angle, 150f);
+        _projectileShooter.TryShoot(LayerNames.Players, _projectileTexture, Center - new Vector2(15, 15), new Vector2(30, 30), 150f);
 
         CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
     }
