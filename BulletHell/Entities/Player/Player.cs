@@ -20,12 +20,12 @@ public sealed class Player : AnimatedEntity, IDamageable
     private bool _facing_left = true;
     private bool _was_facing_left = true;
     private bool _was_moving = false;
-    private readonly ProjectileShooter<Projectile, Texture2D> _projectileShooter;
+    private readonly ProjectileShooter<Projectile> _projectileShooter;
 
     public Player(SpriteSheet spriteSheet, Vector2 position, Vector2? size, float movementSpeed, CollisionWorld2D? world)
         : base(spriteSheet, position, size, 0, movementSpeed, IDGenerator.NextID())
     {
-        _projectileShooter = new(spriteSheet.TextureAtlas[0].Texture, new(30, 30), 300, 0.25f, world, LayerNames.Projectiles);
+        _projectileShooter = new(0.25f, world, LayerNames.Projectiles);
         AnimatedSprite.SetAnimation("Idle Left");
     }
 
@@ -93,10 +93,10 @@ public sealed class Player : AnimatedEntity, IDamageable
                 return;
             }
 
-            Vector2 difference = ScreenInfo.Camera.ScreenToWorld(MouseExtended.GetState().Position.ToVector2()) - Position;
+            Vector2 difference = ScreenInfo.Camera.ScreenToWorld(MouseExtended.GetState().Position.ToVector2()) - Center;
             float angle = MathF.Atan2(difference.Y, difference.X);
 
-            _projectileShooter.TryShoot(Center - _projectileShooter.Size / 2, angle, LayerNames.Enemies);
+            _projectileShooter.TryShoot(LayerNames.Enemies, SpriteSheet.TextureAtlas[0].Texture, Center - new Vector2(15, 15), new Vector2(30, 30), angle, 150f);
         }
     }
 

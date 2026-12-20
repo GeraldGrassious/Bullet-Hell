@@ -16,6 +16,7 @@ public sealed class Projectile : Entity, IProjectile
     public float Damage { get; } = 10f;
     public float LifeTimer { get; set; } = 10f;
     public LayerNames TargetLayer { get; set; }
+
     private readonly float _sin;
     private readonly float _cos;
     // private float _alpha;

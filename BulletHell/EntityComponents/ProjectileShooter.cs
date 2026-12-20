@@ -11,57 +11,39 @@ using BulletHell.Entities.Projectiles;
 
 namespace BulletHell.EntityComponents;
 
-public class ProjectileShooter<TProjectile, TDrawable> 
+public class ProjectileShooter<TProjectile> 
     where TProjectile : EntityBase, IProjectile
-    where TDrawable : class
 {
-    public Vector2 Size { get; }
     public int ProjectileAmount => Projectiles.Count;
     public bool CanShoot => TimeSinceShot >= ShootCooldown;
-    protected readonly TDrawable ProjectileDrawable;
-    protected readonly float MovementSpeed;
     protected readonly float ShootCooldown;
     protected readonly List<TProjectile> Projectiles = [];
     protected readonly CollisionWorld2D? World;
     protected readonly LayerNames? LayerName;
     protected float TimeSinceShot = 0f;
 
-    public ProjectileShooter(TDrawable projectileDrawable, Vector2 size, float movementSpeed, float shootCooldown)
+    public ProjectileShooter(float shootCooldown)
     {
-        ProjectileDrawable = projectileDrawable;
-        Size = size;
-        MovementSpeed = movementSpeed;
         ShootCooldown = shootCooldown;
         World = null;
         LayerName = null;
     }
 
-    public ProjectileShooter(TDrawable projectileDrawable, Vector2 size, float movementSpeed, float shootCooldown, CollisionWorld2D? world, LayerNames? layerName) 
-        : this(projectileDrawable, size, movementSpeed, shootCooldown)
+    public ProjectileShooter(float shootCooldown, CollisionWorld2D? world, LayerNames? layerName) 
+        : this(shootCooldown)
     {
         World = world;
         LayerName = layerName;
     }
 
-    public virtual void TryShoot(Vector2 projectileTopleft, float rotation, LayerNames targetLayer)
+    public virtual void TryShoot(LayerNames targetLayer, params object[] arguments)
     {
         if (TimeSinceShot < ShootCooldown)
         {
             return;
         }
 
-        TProjectile? newProjectile = null;
-
-        switch (ProjectileDrawable)
-        {
-            case Texture2D projectileTexture:
-                newProjectile = CreateProjectile(projectileTexture, projectileTopleft, rotation);
-                break;
-
-            case SpriteSheet projectileSpriteSheet:
-                newProjectile = CreateProjectile(projectileSpriteSheet, projectileTopleft, rotation);
-                break;
-        }
+        var newProjectile = (TProjectile)Activator.CreateInstance(typeof(TProjectile), arguments)!;
 
         ConfigureNewProjectile(newProjectile, targetLayer);
 
@@ -95,28 +77,9 @@ public class ProjectileShooter<TProjectile, TDrawable>
         foreach (var projectile in Projectiles)
         {
             projectile.ProcessCollisions(world);
-
-            // if (projectile.OutOfScreen)
-            // {
-            //     projectile.IsAlive = false;
-            // }
         }
 
         Projectiles.RemoveAll(x => !x.IsAlive);
-    }
-
-    protected TProjectile CreateProjectile(Texture2D drawable, Vector2 projectileTopleft, float rotation)
-    {
-        var projectile = (TProjectile)Activator.CreateInstance(typeof(TProjectile), drawable, projectileTopleft, Size, rotation, MovementSpeed)!;
-
-        return projectile; 
-    }
-
-    protected TProjectile CreateProjectile(SpriteSheet drawable, Vector2 projectileTopleft, float rotation)
-    {
-        var projectile = (TProjectile)Activator.CreateInstance(typeof(TProjectile), drawable, projectileTopleft, Size, rotation, MovementSpeed)!;
-
-        return projectile; 
     }
 
     protected void ConfigureNewProjectile(TProjectile? newProjectile, LayerNames targetLayer)

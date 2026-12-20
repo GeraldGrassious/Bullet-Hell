@@ -6,61 +6,64 @@ using BulletHell.Entities.Projectiles;
 using BulletHell.Entities.Core;
 using BulletHell.Systems;
 using System;
+using MonoGame.Extended.Particles.Modifiers.Interpolators;
 
 namespace BulletHell.EntityComponents;
 
-public sealed class CircularProjectileShooter<TProjectile, TDrawable> : ProjectileShooter<TProjectile, TDrawable>
+public sealed class CircularProjectileShooter<TProjectile> : ProjectileShooter<TProjectile>
     where TProjectile : EntityBase, IProjectile
-    where TDrawable : class
 {
     private readonly int _amountOfShots;
     private readonly float _rotationPerRound;
+    private readonly int _rotationArgumentIndex;
 
-    public CircularProjectileShooter(TDrawable projectileDrawable, Vector2 size, float movementSpeed, float shootCooldown, int amountOfShots) 
-        : base(projectileDrawable, size, movementSpeed, shootCooldown)
-    {
-        _amountOfShots = amountOfShots;
-
-        _rotationPerRound = 2 * MathF.PI / amountOfShots;
-    }
-
-    public CircularProjectileShooter(TDrawable projectileDrawable, Vector2 size, float movementSpeed, float shootCooldown, int amountOfShots, CollisionWorld2D? world, LayerNames? layerName) 
-        : base(projectileDrawable, size, movementSpeed, shootCooldown, world, layerName)
+    public CircularProjectileShooter(float shootCooldown, int amountOfShots, int rotationArgumentIndex, CollisionWorld2D? world, LayerNames? layerName) 
+        : base(shootCooldown, world, layerName)
     {
         _amountOfShots = amountOfShots;
 
         _rotationPerRound = 2 * MathF.PI / amountOfShots; 
+
+        _rotationArgumentIndex = rotationArgumentIndex;
     }
 
-    public override void TryShoot(Vector2 projectileTopleft, float rotation, LayerNames targetLayer)
+    public CircularProjectileShooter(float shootCooldown, int amountOfShots, int rotationArgumentIndex) 
+        : this(shootCooldown, amountOfShots, rotationArgumentIndex, null, null) {}
+
+
+    public override void TryShoot(LayerNames targetLayer, params object[] arguments)
     {
         if (TimeSinceShot < ShootCooldown)
         {
             return;
         }
 
-        TProjectile[] newProjectiles = new TProjectile[_amountOfShots];
+        // TProjectile[] newProjectiles = new TProjectile[_amountOfShots];
 
-        switch (ProjectileDrawable)
+        // switch (ProjectileDrawable)
+        // {
+        //     case Texture2D projectileTexture:
+        //         for (int i = 0; i < _amountOfShots; i++)
+        //         { 
+        //             newProjectiles[i] = CreateProjectile(projectileTexture, projectileTopleft, _rotationPerRound * i);
+        //         }
+        //         break;
+
+        //     case SpriteSheet projectileSpriteSheet:
+        //         for (int i = 0; i < _amountOfShots; i++)
+        //         { 
+        //             newProjectiles[i] = CreateProjectile(projectileSpriteSheet, projectileTopleft, _rotationPerRound * i);
+        //         }
+        //         break;
+        // }
+
+        for (int i = 0; i < _amountOfShots; i++)
         {
-            case Texture2D projectileTexture:
-                for (int i = 0; i < _amountOfShots; i++)
-                { 
-                    newProjectiles[i] = CreateProjectile(projectileTexture, projectileTopleft, _rotationPerRound * i);
-                }
-                break;
-
-            case SpriteSheet projectileSpriteSheet:
-                for (int i = 0; i < _amountOfShots; i++)
-                { 
-                    newProjectiles[i] = CreateProjectile(projectileSpriteSheet, projectileTopleft, _rotationPerRound * i);
-                }
-                break;
-        }
-
-        foreach (var newProjectile in newProjectiles)
-        {
+            arguments[_rotationArgumentIndex] = i * _rotationPerRound;
+            var newProjectile = (TProjectile)Activator.CreateInstance(typeof(TProjectile), arguments)!;
             ConfigureNewProjectile(newProjectile, targetLayer);
+
+            Projectiles.Add(newProjectile);
         }
 
         TimeSinceShot = 0;

@@ -25,8 +25,9 @@ public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 posi
     public float Health { get; set; } = 30f;
     public bool CanRemove() => Health <= 0 && _projectileShooter.ProjectileAmount == 0;
     public EntityBase? Target { get; set; }
-    private readonly CircularProjectileShooter<Projectile, Texture2D> _projectileShooter
-        = new(projectileTexture ?? texture, new(20, 20), 100, 2f, 8, world, LayerNames.Projectiles);
+    private readonly Texture2D _projectileTexture = projectileTexture ?? texture;
+    private readonly CircularProjectileShooter<Projectile> _projectileShooter
+        = new(2f, 8, 3, world, LayerNames.Projectiles);
 
     public override void Update(GameTime gameTime)
     {
@@ -59,7 +60,7 @@ public class Enemy(Texture2D texture, Texture2D? projectileTexture, Vector2 posi
         Rotation = angle;
 
         _projectileShooter.Update(gameTime);
-        _projectileShooter.TryShoot(Center - new Vector2(10, 10), angle, LayerNames.Players);
+        _projectileShooter.TryShoot(LayerNames.Players, _projectileTexture, Center - new Vector2(15, 15), new Vector2(30, 30), angle, 150f);
 
         CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
     }
