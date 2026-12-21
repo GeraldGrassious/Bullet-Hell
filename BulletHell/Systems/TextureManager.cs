@@ -13,7 +13,9 @@ public enum TextureNames
 
 public enum SpriteSheetNames 
 { 
-    Player
+    Player,
+    Spinny,
+    Orb
 }
 
 public sealed class TextureManager

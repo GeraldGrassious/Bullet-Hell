@@ -15,7 +15,6 @@ public sealed class CircularProjectileShooter<TProjectile> : ProjectileShooter<T
 {
     private readonly int _amountOfShots;
     private readonly float _rotationPerRound;
-    // private readonly int _rotationArgumentIndex;
 
     public CircularProjectileShooter(float shootCooldown, int amountOfShots, CollisionWorld2D? world, LayerNames? layerName) 
         : base(shootCooldown, world, layerName)

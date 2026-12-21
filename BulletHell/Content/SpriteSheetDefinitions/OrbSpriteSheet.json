@@ -1,0 +1,44 @@
+{
+    "textures": [
+        {
+            "filename": "../SpriteSheets/OrbSpriteSheet.png",
+            "frames": {
+                "Pulse 0": {
+                    "frame": {"x": 0, "y": 0, "w": 16, "h": 16}
+                },
+
+                "Pulse 1": {
+                    "frame": {"x": 0, "y": 16, "w": 16, "h": 16}
+                },
+
+                "Pulse 2": {
+                    "frame": {"x": 16, "y": 0, "w": 16, "h": 16}
+                },
+
+                "Pulse 3": {
+                    "frame": {"x": 16, "y": 16, "w": 16, "h": 16}
+                },
+
+                "Pulse 4": {
+                    "frame": {"x": 32, "y": 0, "w": 16, "h": 16}
+                },
+
+                "Pulse 5": {
+                    "frame": {"x": 32, "y": 16, "w": 16, "h": 16}
+                },
+
+                "Pulse 6": {
+                    "frame": {"x": 48, "y": 0, "w": 16, "h": 16}
+                },
+
+                "Pulse 7": {
+                    "frame": {"x": 48, "y": 16, "w": 16, "h": 16}
+                }
+            }
+        }
+    ],
+    "meta": {
+        "dataformat": "monogame-extended",
+        "version": "1.2"
+    }
+}

@@ -1,0 +1,84 @@
+{
+    "textures": [
+        {
+            "filename": "../SpriteSheets/SpinnySpriteSheet.png",
+            "frames": {
+                "Teleport 0": {
+                    "frame": {"x": 0, "y": 0, "w": 64, "h": 64}
+                },
+
+                "Teleport 1": {
+                    "frame": {"x": 0, "y": 64, "w": 64, "h": 64}
+                },
+
+                "Teleport 2": {
+                    "frame": {"x": 0, "y": 128, "w": 64, "h": 64}
+                },
+
+                "Teleport 3": {
+                    "frame": {"x": 64, "y": 0, "w": 64, "h": 64}
+                },
+
+                "Teleport 4": {
+                    "frame": {"x": 64, "y": 64, "w": 64, "h": 64}
+                },
+
+                "Teleport 5": {
+                    "frame": {"x": 64, "y": 128, "w": 64, "h": 64}
+                },
+    
+                "Teleport 6": {
+                    "frame": {"x": 128, "y": 0, "w": 64, "h": 64}
+                },
+
+                "Teleport 7": {
+                    "frame": {"x": 128, "y": 64, "w": 64, "h": 64}
+                },
+
+                "Teleport 8": {
+                    "frame": {"x": 128, "y": 128, "w": 64, "h": 64}
+                },
+
+                "Teleport 9": {
+                    "frame": {"x": 192, "y": 0, "w": 64, "h": 64}
+                },
+
+                "Teleport 10": {
+                    "frame": {"x": 192, "y": 64, "w": 64, "h": 64}
+                },
+
+                "Teleport 11": {
+                    "frame": {"x": 192, "y": 128, "w": 64, "h": 64}
+                },
+
+                "Teleport 12": {
+                    "frame": {"x": 256, "y": 0, "w": 64, "h": 64}
+                },
+
+                "Teleport 13": {
+                    "frame": {"x": 256, "y": 64, "w": 64, "h": 64}
+                },
+
+                "Teleport 14": {
+                    "frame": {"x": 256, "y": 128, "w": 64, "h": 64}
+                },
+
+                "Teleport 15": {
+                    "frame": {"x": 320, "y": 0, "w": 64, "h": 64}
+                },
+
+                "Teleport 16": {
+                    "frame": {"x": 320, "y": 64, "w": 64, "h": 64}
+                },
+
+                "Teleport 17": {
+                    "frame": {"x": 320, "y": 128, "w": 64, "h": 64}
+                }
+            }
+        }
+    ],
+    "meta": {
+        "dataformat": "monogame-extended",
+        "version": "1.2"
+    }
+}
