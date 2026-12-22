@@ -8,6 +8,7 @@ using BulletHell.Entities.Tools;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Dynamic;
+using BulletHell.EntityComponents;
 
 namespace BulletHell.Systems;
 
