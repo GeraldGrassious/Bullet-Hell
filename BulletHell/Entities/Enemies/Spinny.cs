@@ -101,7 +101,7 @@ public sealed class Spinny : AnimatedEntity, IEnemy, IDamageable
 
         if (!_teleporting)
         {
-            _projectileShooter.TryShoot(LayerNames.Players, _textureManager, Center - new Vector2(8f, 8f));
+            _projectileShooter.TryShoot(LayerNames.Players, _textureManager, Center - new Vector2(8f, 8f), _ringRotation);
             _ringRotation += RotationRate * deltaTime;
         }
 

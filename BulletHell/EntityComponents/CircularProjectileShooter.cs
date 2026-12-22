@@ -39,7 +39,7 @@ public sealed class CircularProjectileShooter<TProjectile> : ProjectileShooter<T
         {
             var newProjectile = (TProjectile)Activator.CreateInstance(typeof(TProjectile), arguments)!;
 
-            newProjectile.Rotation = i * _rotationPerRound;
+            newProjectile.Rotation += i * _rotationPerRound;
 
             ConfigureNewProjectile(newProjectile, targetLayer);
 
