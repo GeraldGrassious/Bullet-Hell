@@ -20,11 +20,17 @@
 /processorParam:Version=6.1.1.0
 /build:SpriteSheetDefinitions/OrbSpriteSheet.json
 
-#begin SpriteSheetDefinitions/SpinnySpriteSheet.json
+#begin SpriteSheetDefinitions/SpinnyBodySpriteSheet.json
 /importer:TexturePackerJsonImporter
 /processor:TexturePackerProcessor
 /processorParam:Version=6.1.1.0
-/build:SpriteSheetDefinitions/SpinnySpriteSheet.json
+/build:SpriteSheetDefinitions/SpinnyBodySpriteSheet.json
+
+#begin SpriteSheetDefinitions/SpinnyRingSpriteSheet.json
+/importer:TexturePackerJsonImporter
+/processor:TexturePackerProcessor
+/processorParam:Version=6.1.1.0
+/build:SpriteSheetDefinitions/SpinnyRingSpriteSheet.json
 
 #begin SpriteSheetDefinitions/SunnySpriteSheet.json
 /importer:TexturePackerJsonImporter
@@ -45,7 +51,7 @@
 /processorParam:Version=3.8.6.1
 /build:SpriteSheets/OrbSpriteSheet.png
 
-#begin SpriteSheets/SpinnySpriteSheet.png
+#begin SpriteSheets/SpinnyBodySpriteSheet.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -56,7 +62,20 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.6.1
-/build:SpriteSheets/SpinnySpriteSheet.png
+/build:SpriteSheets/SpinnyBodySpriteSheet.png
+
+#begin SpriteSheets/SpinnyRingSpriteSheet.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.6.1
+/build:SpriteSheets/SpinnyRingSpriteSheet.png
 
 #begin SpriteSheets/SunnySpriteSheet.png
 /importer:TextureImporter

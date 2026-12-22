@@ -14,7 +14,8 @@ public enum TextureNames
 public enum SpriteSheetNames 
 { 
     Player,
-    Spinny,
+    SpinnyRing,
+    SpinnyBody,
     Orb
 }
 
@@ -36,8 +37,14 @@ public sealed class TextureManager
 
         // Texture Atlases (for SpriteSheets)
         var playerTextureAtlas = content.Load<Texture2DAtlas>("SpriteSheetDefinitions/SunnySpriteSheet");
+        var spinnyRingTextureAtlas = content.Load<Texture2DAtlas>("SpriteSheetDefinitions/SpinnyRingSpriteSheet");
+        var spinnyBodyTextureAtlas = content.Load<Texture2DAtlas>("SpriteSheetDefinitions/SpinnyBodySpriteSheet");
+        var orbTextureAtlas = content.Load<Texture2DAtlas>("SpriteSheetDefinitions/OrbSpriteSheet");
 
         // SpriteSheets
-        SpriteSheets.Add(SpriteSheetNames.Player, new("SpriteSheet/SunnySpriteSheet", playerTextureAtlas));
+        SpriteSheets.Add(SpriteSheetNames.Player, new("SpriteSheets/SunnySpriteSheet", playerTextureAtlas));
+        SpriteSheets.Add(SpriteSheetNames.SpinnyRing, new("SpriteSheets/SpinnyRingSpriteSheet", spinnyRingTextureAtlas));
+        SpriteSheets.Add(SpriteSheetNames.SpinnyBody, new("SpriteSheets/SpinnyBodySpriteSheet", spinnyBodyTextureAtlas));
+        SpriteSheets.Add(SpriteSheetNames.Orb, new("SpriteSheets/OrbSpriteSheet", orbTextureAtlas));
     }
 }

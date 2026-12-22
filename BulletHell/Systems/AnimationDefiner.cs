@@ -9,7 +9,8 @@ public static class AnimationDefiner
     public static void DefineAnimations(Dictionary<SpriteSheetNames, SpriteSheet> spriteSheets)
     {
         DefinePlayerAnimation(spriteSheets[SpriteSheetNames.Player]);
-        DefineSpinnyAnimation(spriteSheets[SpriteSheetNames.Spinny]);
+        DefineSpinnyAnimation(spriteSheets[SpriteSheetNames.SpinnyRing]);
+        DefineSpinnyAnimation(spriteSheets[SpriteSheetNames.SpinnyBody]);
         DefineOrbAnimation(spriteSheets[SpriteSheetNames.Orb]);
     }
 
@@ -54,35 +55,37 @@ public static class AnimationDefiner
         spriteSheet.DefineAnimation("Idle", builder =>
         {
             builder.IsLooping(false)
-                .AddFrame("Teleport 0", timeSpan); 
+                .AddFrame("Brightness 0", timeSpan); 
         });
 
-        spriteSheet.DefineAnimation("Teleport Away", builder =>
+        spriteSheet.DefineAnimation("Brighten", builder =>
         {
             builder.IsLooping(false)
-                .AddFrame("Teleport 0", timeSpan)
-                .AddFrame("Teleport 1", timeSpan)
-                .AddFrame("Teleport 2", timeSpan)
-                .AddFrame("Teleport 3", timeSpan)
-                .AddFrame("Teleport 4", timeSpan)
-                .AddFrame("Teleport 5", timeSpan)
-                .AddFrame("Teleport 6", timeSpan)
-                .AddFrame("Teleport 7", timeSpan)
-                .AddFrame("Teleport 8", timeSpan);
+                .AddFrame("Brightness 0", timeSpan)
+                .AddFrame("Brightness 1", timeSpan)
+                .AddFrame("Brightness 2", timeSpan)
+                .AddFrame("Brightness 3", timeSpan)
+                .AddFrame("Brightness 4", timeSpan)
+                .AddFrame("Brightness 5", timeSpan)
+                .AddFrame("Brightness 6", timeSpan)
+                .AddFrame("Brightness 7", timeSpan)
+                .AddFrame("Brightness 8", timeSpan)
+                .AddFrame("Brightness 9", timeSpan);
         });
 
-        spriteSheet.DefineAnimation("Teleport In", builder =>
+        spriteSheet.DefineAnimation("Unbrighten", builder =>
         {
             builder.IsLooping(false)
-                .AddFrame("Teleport 9", timeSpan)
-                .AddFrame("Teleport 10", timeSpan)
-                .AddFrame("Teleport 11", timeSpan)
-                .AddFrame("Teleport 12", timeSpan)
-                .AddFrame("Teleport 13", timeSpan)
-                .AddFrame("Teleport 14", timeSpan)
-                .AddFrame("Teleport 15", timeSpan)
-                .AddFrame("Teleport 16", timeSpan)
-                .AddFrame("Teleport 17", timeSpan);
+                .AddFrame("Brightness 9", timeSpan)
+                .AddFrame("Brightness 8", timeSpan)
+                .AddFrame("Brightness 7", timeSpan)
+                .AddFrame("Brightness 6", timeSpan)
+                .AddFrame("Brightness 5", timeSpan)
+                .AddFrame("Brightness 4", timeSpan)
+                .AddFrame("Brightness 3", timeSpan)
+                .AddFrame("Brightness 2", timeSpan)
+                .AddFrame("Brightness 1", timeSpan)
+                .AddFrame("Brightness 0", timeSpan);
         });
     }
 

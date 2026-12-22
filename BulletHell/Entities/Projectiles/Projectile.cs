@@ -10,7 +10,7 @@ using BulletHell.Extensions;
 
 namespace BulletHell.Entities.Projectiles;
 
-public sealed class Projectile : Entity, IProjectile
+public class Projectile : Entity, IProjectile
 {
     public bool IsAlive { get; set; } = true;
     public float Damage { get; } = 10f;
@@ -32,7 +32,6 @@ public sealed class Projectile : Entity, IProjectile
 
     private float _sin;
     private float _cos;
-    // private float _alpha;
 
     public Projectile(Texture2D texture, Vector2 position, Vector2? size, float rotation, float movementSpeed)
         : base(texture, position, size, rotation, movementSpeed, IDGenerator.NextID())

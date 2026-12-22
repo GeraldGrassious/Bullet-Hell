@@ -4,6 +4,7 @@ using MonoGame.Extended;
 using MonoGame.Extended.Collisions;
 using BulletHell.Entities.Core;
 using BulletHell.Entities.Enemies;
+using BulletHell.Entities.Tools;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Dynamic;
@@ -13,7 +14,7 @@ namespace BulletHell.Systems;
 public sealed class EnemyManager(EntityBase player, TextureManager textureManager, CollisionWorld2D world)
 {
     public List<EntityBase> Enemies { get; private set; } = [];
-    private const float SpawnTimer = 2f;
+    private const float SpawnTimer = 5f;
     private const int Offset = 300;
     private readonly EntityBase _player = player;
     private readonly TextureManager _textureManager = textureManager;
@@ -31,14 +32,10 @@ public sealed class EnemyManager(EntityBase player, TextureManager textureManage
         {
             _timeSinceSpawn = 0f;
 
-            var newEnemy = new Enemy
+            var newEnemy = new Spinny
             (
-                _textureManager.Textures[TextureNames.Enemy], 
-                null, 
-                new(_player.Center.X + _random.Next(-Offset, Offset), _player.Center.Y + _random.Next(-Offset, Offset)), 
-                new(30, 30), 
-                0, 
-                50, 
+                _textureManager,
+                _player.Center + new Vector2(TargetTools.MakeTeleportDistanceValid(_random.Next(-300, 300), 225f), TargetTools.MakeTeleportDistanceValid(_random.Next(-300, 300), 225f)),
                 _world
             ) 
             { Target = _player };

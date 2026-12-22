@@ -1,6 +1,7 @@
 using BulletHell.Extensions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using BulletHell.Entities.Tools;
 
 namespace BulletHell.Entities.Core;
 
@@ -11,20 +12,6 @@ public abstract class Entity(Texture2D texture, Vector2 position, Vector2? size,
 
     public override void Draw(SpriteBatch spriteBatch, float alpha = 1)
     {
-        Vector2 origin = Texture.Origin;  // origin in local space coordinates (texture bounds)
-        Vector2 scale = new(Size.X / Texture.Bounds.Width, Size.Y / Texture.Bounds.Height);
-
-        spriteBatch.Draw
-        (
-            Texture,
-            Position + (origin * scale), 
-            null, 
-            Color.White * alpha, 
-            Rotation, 
-            origin, 
-            scale, 
-            SpriteEffects.None, 
-            1
-        );
+        DrawTools.DrawTexture(spriteBatch, Texture, Position, Size, Rotation, alpha);
     }
 }

@@ -1,0 +1,53 @@
+{
+    "textures": [
+        {
+            "filename": "../SpriteSheets/SpinnyRingSpriteSheet.png",
+            "frames": {
+                "Brightness 0": {
+                    "frame": {"x": 0, "y": 0, "w": 64, "h": 64}
+                },
+
+                "Brightness 1": {
+                    "frame": {"x": 0, "y": 64, "w": 64, "h": 64}
+                },
+
+                "Brightness 2": {
+                    "frame": {"x": 64, "y": 0, "w": 64, "h": 64}
+                },
+
+                "Brightness 3": {
+                    "frame": {"x": 64, "y": 64, "w": 64, "h": 64}
+                },
+
+                "Brightness 4": {
+                    "frame": {"x": 128, "y": 0, "w": 64, "h": 64}
+                },
+
+                "Brightness 5": {
+                    "frame": {"x": 128, "y": 64, "w": 64, "h": 64}
+                },
+    
+                "Brightness 6": {
+                    "frame": {"x": 192, "y": 0, "w": 64, "h": 64}
+                },
+
+                "Brightness 7": {
+                    "frame": {"x": 192, "y": 64, "w": 64, "h": 64}
+                },
+
+                "Brightness 8": {
+                    "frame": {"x": 256, "y": 0, "w": 64, "h": 64}
+                },
+
+                "Brightness 9": {
+                    "frame": {"x": 256, "y": 64, "w": 64, "h": 64}
+                }
+
+            }
+        }
+    ],
+    "meta": {
+        "dataformat": "monogame-extended",
+        "version": "1.2"
+    }
+}
