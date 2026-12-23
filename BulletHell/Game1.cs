@@ -9,6 +9,7 @@ using BulletHell.Entities.Player;
 using MonoGame.Extended.ViewportAdapters;
 using MonoGame.Extended.Collisions;
 using System;
+using BulletHell.Entities.Tools;
 
 namespace BulletHell;
 

@@ -8,7 +8,8 @@ namespace BulletHell.Systems;
 
 public enum TextureNames
 {
-    Enemy
+    Enemy,
+    Stopper
 }
 
 public enum SpriteSheetNames 
@@ -34,6 +35,7 @@ public sealed class TextureManager
     {
         // Textures
         Textures.Add(TextureNames.Enemy, content.Load<Texture2D>("Textures/OntarioInternetCoverage"));
+        Textures.Add(TextureNames.Stopper, content.Load<Texture2D>("Textures/Stopper"));
 
         // Texture Atlases (for SpriteSheets)
         var playerTextureAtlas = content.Load<Texture2DAtlas>("SpriteSheetDefinitions/SunnySpriteSheet");

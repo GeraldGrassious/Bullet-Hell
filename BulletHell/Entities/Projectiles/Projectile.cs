@@ -10,10 +10,10 @@ using BulletHell.Extensions;
 
 namespace BulletHell.Entities.Projectiles;
 
-public class Projectile : Entity, IProjectile
+public class Projectile : Entity, IProjectile, IDamageDealer
 {
     public bool IsAlive { get; set; } = true;
-    public float Damage { get; } = 10f;
+    public float Damage { get; set; } = 10f;
     public float LifeTimer { get; set; } = 10f;
     public LayerNames TargetLayer { get; set; }
 

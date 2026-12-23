@@ -20,6 +20,7 @@ public static class CollisionWorldTools
         collisionWorld.AddLayer(nameof(LayerNames.Enemies), CreateLayer());
         collisionWorld.AddLayer(nameof(LayerNames.Projectiles), CreateLayer());
 
+        collisionWorld.EnableCollisionBetweenLayers(nameof(LayerNames.Players), nameof(LayerNames.Enemies));
         collisionWorld.EnableCollisionBetweenLayers(nameof(LayerNames.Players), nameof(LayerNames.Projectiles));
         collisionWorld.EnableCollisionBetweenLayers(nameof(LayerNames.Enemies), nameof(LayerNames.Projectiles));
 

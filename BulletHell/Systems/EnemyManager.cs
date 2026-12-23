@@ -15,13 +15,13 @@ namespace BulletHell.Systems;
 public sealed class EnemyManager(EntityBase player, TextureManager textureManager, CollisionWorld2D world)
 {
     public List<EntityBase> Enemies { get; private set; } = [];
-    private const float SpawnTimer = 5f;
+    private const float SpawnTimer = 200f;
     private const int Offset = 300;
     private readonly EntityBase _player = player;
     private readonly TextureManager _textureManager = textureManager;
     private readonly CollisionWorld2D _world = world;
     private readonly Random _random = new();
-    private float _timeSinceSpawn = 0f;
+    private float _timeSinceSpawn = 201f;
 
     public void Update(GameTime gameTime)
     {
@@ -33,13 +33,15 @@ public sealed class EnemyManager(EntityBase player, TextureManager textureManage
         {
             _timeSinceSpawn = 0f;
 
-            var newEnemy = new Spinny
-            (
-                _textureManager,
-                _player.Center + new Vector2(TargetTools.MakeTeleportDistanceValid(_random.Next(-300, 300), 225f), TargetTools.MakeTeleportDistanceValid(_random.Next(-300, 300), 225f)),
-                _world
-            ) 
-            { Target = _player };
+            // var newEnemy = new Spinny
+            // (
+            //     _textureManager,
+            //     _player.Center + new Vector2(TargetTools.MakeTeleportDistanceValid(_random.Next(-300, 300), 225f), TargetTools.MakeTeleportDistanceValid(_random.Next(-300, 300), 225f)),
+            //     _world
+            // ) 
+            // { Target = _player };
+
+            var newEnemy = new Stopper(_textureManager, new(100, 100)) { Target = _player };
 
             newEnemy.AddToCollisionWorld(_world, LayerNames.Enemies);
 

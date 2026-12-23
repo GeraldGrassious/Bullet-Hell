@@ -18,6 +18,11 @@ public static class CollisionTools
     {
         projectile.IsAlive = false;
 
+        if (projectile is not IDamageDealer projectileDamageDealer)
+        {
+            return;
+        }
+
         if (target is not RotatableCollisionActor targetActor)
         {
             return;
@@ -25,7 +30,7 @@ public static class CollisionTools
 
         if (targetActor.Entity is IDamageable targetDamageable)
         {
-            targetDamageable.Health -= projectile.Damage;
+            targetDamageable.Health -= projectileDamageDealer.Damage;
         }
     }
 }

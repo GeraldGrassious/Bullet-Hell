@@ -14,9 +14,10 @@ using MonoGame.Extended.Collisions;
 
 namespace BulletHell.Entities.Player;
 
-public sealed class Player : AnimatedEntity, IDamageable
+public sealed class Player : AnimatedEntity, IDamageable, IStatusEffects
 {
     public float Health { get; set; } = 100f;
+    public StatusEffectManager StatusEffectManager { get; } = new();
     private bool _facing_left = true;
     private bool _was_facing_left = true;
     private bool _was_moving = false;
@@ -37,6 +38,8 @@ public sealed class Player : AnimatedEntity, IDamageable
         // }
 
         float deltaTime = gameTime.GetElapsedSeconds();
+
+        StatusEffectManager.Update(gameTime);
 
         float moveDistance = MovementSpeed * deltaTime;
         Vector2 amountToMove = Vector2.Zero;
@@ -75,7 +78,7 @@ public sealed class Player : AnimatedEntity, IDamageable
 
         amountToMove = amountToMove.NormalizeMovement();
         
-        Position += amountToMove;
+        Position += amountToMove * StatusEffectManager.GetMovementMultiplier();
 
         _was_facing_left = _facing_left;
         _was_moving = amountToMove != Vector2.Zero;
