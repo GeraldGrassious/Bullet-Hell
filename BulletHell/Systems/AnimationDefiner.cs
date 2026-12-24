@@ -12,6 +12,9 @@ public static class AnimationDefiner
         DefineSpinnyAnimation(spriteSheets[SpriteSheetNames.SpinnyRing]);
         DefineSpinnyAnimation(spriteSheets[SpriteSheetNames.SpinnyBody]);
         DefineOrbAnimation(spriteSheets[SpriteSheetNames.Orb]);
+        DefineVendingMachineAnimation(spriteSheets[SpriteSheetNames.VendingMachine]);
+        DefineBottleAnimation(spriteSheets[SpriteSheetNames.Bottle]);
+        DefineDropletAnimation(spriteSheets[SpriteSheetNames.Droplet]);
     }
 
     private static void DefinePlayerAnimation(SpriteSheet spriteSheet)
@@ -103,6 +106,66 @@ public static class AnimationDefiner
                 .AddFrame("Pulse 5", timeSpan) 
                 .AddFrame("Pulse 6", timeSpan) 
                 .AddFrame("Pulse 7", timeSpan);
+        });
+    }
+
+    private static void DefineVendingMachineAnimation(SpriteSheet spriteSheet)
+    {
+        TimeSpan timeSpan = TimeSpan.FromSeconds(0.1f);
+        spriteSheet.DefineAnimation("Idle", builder =>
+        {
+            builder.IsLooping(false)
+                .AddFrame("Pay 0", timeSpan);
+        });
+
+        spriteSheet.DefineAnimation("Pay", builder =>
+        {
+            builder.IsLooping(false)
+                .AddFrame("Pay 0", timeSpan)
+                .AddFrame("Pay 1", timeSpan) 
+                .AddFrame("Pau 2", timeSpan) 
+                .AddFrame("Pay 3", timeSpan) 
+                .AddFrame("Pay 4", timeSpan) 
+                .AddFrame("Pay 5", timeSpan) 
+                .AddFrame("Pay 6", timeSpan) 
+                .AddFrame("Pay 7", timeSpan)
+                .AddFrame("Pay 8", timeSpan);
+        });
+    }
+
+    private static void DefineBottleAnimation(SpriteSheet spriteSheet)
+    {
+        TimeSpan timeSpan = TimeSpan.FromSeconds(0.1f);
+        spriteSheet.DefineAnimation("Spray", builder =>
+        {
+            builder.IsLooping(true)
+                .AddFrame("Spray 0", timeSpan)
+                .AddFrame("Spray 1", timeSpan)
+                .AddFrame("Spray 2", timeSpan)
+                .AddFrame("Spray 3", timeSpan)
+                .AddFrame("Spray 4", timeSpan)
+                .AddFrame("Spray 5", timeSpan)
+                .AddFrame("Spray 4", timeSpan)
+                .AddFrame("Spray 3", timeSpan)
+                .AddFrame("Spray 2", timeSpan)
+                .AddFrame("Spray 1", timeSpan);
+        });
+    }
+
+    private static void DefineDropletAnimation(SpriteSheet spriteSheet)
+    {
+        TimeSpan timeSpan = TimeSpan.FromSeconds(0.1f);
+        spriteSheet.DefineAnimation("Drop", builder =>
+        {
+            builder.IsLooping(true)
+                .AddFrame("Drop 0", timeSpan)
+                .AddFrame("Drop 1", timeSpan)
+                .AddFrame("Drop 2", timeSpan)
+                .AddFrame("Drop 3", timeSpan)
+                .AddFrame("Drop 4", timeSpan)
+                .AddFrame("Drop 3", timeSpan)
+                .AddFrame("Drop 2", timeSpan)
+                .AddFrame("Drop 1", timeSpan);
         });
     }
 }
