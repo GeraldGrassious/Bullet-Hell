@@ -126,7 +126,7 @@ public sealed class Stopper : Entity, IEnemy, IDamageable, IDamageDealer
                 damageable.Health -= Damage;
             }
 
-            if (otherCollisionActor.Entity is IStatusEffects statusEffectable)
+            if (otherCollisionActor.Entity is IStatusEffectable statusEffectable)
             {
                 statusEffectable.StatusEffectManager.AddStatusEffect(StatusEffects.Slowness, 3f, 5f);
             }

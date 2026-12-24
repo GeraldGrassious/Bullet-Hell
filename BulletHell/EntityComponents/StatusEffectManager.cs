@@ -54,6 +54,11 @@ public sealed class StatusEffectManager
         _currentStatusEffectsInfo.Add(newStatusEffect);
     }
 
+    public void AddStatusEffect(StatusEffectInfo statusEffectInfo)
+    {
+        _currentStatusEffectsInfo.Add(statusEffectInfo);
+    }
+
     public float GetMovementMultiplier()
     {
         float multiplier = 1f;

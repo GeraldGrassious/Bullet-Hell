@@ -41,7 +41,9 @@ public sealed class EnemyManager(EntityBase player, TextureManager textureManage
             // ) 
             // { Target = _player };
 
-            var newEnemy = new Stopper(_textureManager, new(100, 100)) { Target = _player };
+            // var newEnemy = new Stopper(_textureManager, new(100, 100)) { Target = _player };
+
+            var newEnemy = new VendingMachine(_textureManager, new(100, 100), _world) { Target = _player };
 
             newEnemy.AddToCollisionWorld(_world, LayerNames.Enemies);
 

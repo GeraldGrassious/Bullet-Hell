@@ -14,7 +14,7 @@ using MonoGame.Extended.Collisions;
 
 namespace BulletHell.Entities.Player;
 
-public sealed class Player : AnimatedEntity, IDamageable, IStatusEffects
+public sealed class Player : AnimatedEntity, IDamageable, IStatusEffectable
 {
     public float Health { get; set; } = 100f;
     public StatusEffectManager StatusEffectManager { get; } = new();

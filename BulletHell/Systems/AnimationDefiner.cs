@@ -123,13 +123,14 @@ public static class AnimationDefiner
             builder.IsLooping(false)
                 .AddFrame("Pay 0", timeSpan)
                 .AddFrame("Pay 1", timeSpan) 
-                .AddFrame("Pau 2", timeSpan) 
+                .AddFrame("Pay 2", timeSpan) 
                 .AddFrame("Pay 3", timeSpan) 
                 .AddFrame("Pay 4", timeSpan) 
                 .AddFrame("Pay 5", timeSpan) 
                 .AddFrame("Pay 6", timeSpan) 
                 .AddFrame("Pay 7", timeSpan)
-                .AddFrame("Pay 8", timeSpan);
+                .AddFrame("Pay 8", timeSpan)
+                .AddFrame("Pay 0", timeSpan);
         });
     }
 

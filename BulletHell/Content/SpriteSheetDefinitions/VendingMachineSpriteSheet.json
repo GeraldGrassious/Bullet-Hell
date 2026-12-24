@@ -1,21 +1,21 @@
 {
     "textures": [
         {
-            "filename": "../SpriteSheets/BottleSpriteSheet.png",
+            "filename": "../SpriteSheets/VendingMachineSpriteSheet.png",
             "frames": {
                 "Pay 0": {
                     "frame": {"x": 0, "y": 0, "w": 38, "h": 64}
                 },
                 "Pay 1": {
-                    "frame": {"x": 38, "y": 64, "w": 38, "h": 64}
+                    "frame": {"x": 0, "y": 64, "w": 38, "h": 64}
                 },
 
                 "Pay 2": {
-                    "frame": {"x": 76, "y": 128, "w": 38, "h": 64}
+                    "frame": {"x": 0, "y": 128, "w": 38, "h": 64}
                 },
 
                 "Pay 3": {
-                    "frame": {"x": 0, "y": 0, "w": 38, "h": 64}
+                    "frame": {"x": 38, "y": 0, "w": 38, "h": 64}
                 },
 
                 "Pay 4": {
@@ -23,15 +23,15 @@
                 },
 
                 "Pay 5": {
-                    "frame": {"x": 76, "y": 128, "w": 38, "h": 64}
+                    "frame": {"x": 38, "y": 128, "w": 38, "h": 64}
                 },
 
                 "Pay 6": {
-                    "frame": {"x": 0, "y": 0, "w": 38, "h": 64}
+                    "frame": {"x": 76, "y": 0, "w": 38, "h": 64}
                 },
 
                 "Pay 7": {
-                    "frame": {"x": 38, "y": 64, "w": 38, "h": 64}
+                    "frame": {"x": 76, "y": 64, "w": 38, "h": 64}
                 },
 
                 "Pay 8": {

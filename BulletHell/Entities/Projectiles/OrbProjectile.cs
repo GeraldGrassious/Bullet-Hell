@@ -31,7 +31,6 @@ public sealed class OrbProjectile : AnimatedEntity, IProjectile, IDamageDealer
 
     private float _sin;
     private float _cos;
-    // private float _alpha;
 
     public OrbProjectile(TextureManager textureManager, Vector2 position)
         : base(textureManager.SpriteSheets[SpriteSheetNames.Orb], position, null, 0, 200f, IDGenerator.NextID())

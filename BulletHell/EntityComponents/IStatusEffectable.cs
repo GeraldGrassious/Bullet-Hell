@@ -1,6 +1,6 @@
 namespace BulletHell.EntityComponents;
 
-public interface IStatusEffects
+public interface IStatusEffectable
 {
     StatusEffectManager StatusEffectManager { get; }
 }

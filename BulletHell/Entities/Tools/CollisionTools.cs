@@ -1,6 +1,7 @@
 using MonoGame.Extended.Collisions;
 using BulletHell.Entities.Core;
 using BulletHell.Entities.Projectiles;
+using BulletHell.EntityComponents;
 
 namespace BulletHell.Entities.Tools;
 
@@ -31,6 +32,31 @@ public static class CollisionTools
         if (targetActor.Entity is IDamageable targetDamageable)
         {
             targetDamageable.Health -= projectileDamageDealer.Damage;
+        }
+    }
+
+    public static void TryProjectileDamageEffectTarget(IProjectile projectile, ICollisionActor target, StatusEffectInfo effectInfo)
+    {
+        projectile.IsAlive = false;
+
+        if (projectile is not IDamageDealer projectileDamageDealer)
+        {
+            return;
+        }
+
+        if (target is not RotatableCollisionActor targetActor)
+        {
+            return;
+        }
+
+        if (targetActor.Entity is IDamageable targetDamageable)
+        {
+            targetDamageable.Health -= projectileDamageDealer.Damage;
+        }
+
+        if (targetActor.Entity is IStatusEffectable targetEffectable)
+        {
+            targetEffectable.StatusEffectManager.AddStatusEffect(effectInfo);
         }
     }
 }

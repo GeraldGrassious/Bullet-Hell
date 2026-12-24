@@ -16,11 +16,11 @@ public class ProjectileShooter<TProjectile>
 {
     public int ProjectileAmount => Projectiles.Count;
     public bool CanShoot => TimeSinceShot >= ShootCooldown;
-    protected readonly float ShootCooldown;
+    public float TimeSinceShot { get; protected set; } = 0f;
+    public float ShootCooldown { get; }
     protected readonly List<TProjectile> Projectiles = [];
     protected readonly CollisionWorld2D? World;
     protected readonly LayerNames? LayerName;
-    protected float TimeSinceShot = 0f;
 
     public ProjectileShooter(float shootCooldown)
     {

@@ -1,7 +1,7 @@
 {
     "textures": [
         {
-            "filename": "../SpriteSheets/BottleSpriteSheet.png",
+            "filename": "../SpriteSheets/DropletSpriteSheet.png",
             "frames": {
                 "Drop 0": {
                     "frame": {"x": 0, "y": 0, "w": 16, "h": 16}
