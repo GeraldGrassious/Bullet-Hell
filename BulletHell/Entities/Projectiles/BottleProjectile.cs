@@ -116,10 +116,10 @@ public sealed class BottleProjectile : AnimatedEntity, IProjectile, IDamageDeale
         if (!_hasSplit)
         {
             base.Draw(spriteBatch, alpha);
+            spriteBatch.DrawBoundingBox(CollisionActor.Shape.BoundingBox, Color.Red);
             return;
         }
 
-        spriteBatch.DrawBoundingBox(CollisionActor.Shape.BoundingBox, Color.Red);
 
         foreach (var droplet in _droplets)
         {
