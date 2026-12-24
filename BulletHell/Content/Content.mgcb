@@ -14,6 +14,18 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin SpriteSheetDefinitions/BottleSpriteSheet.json
+/importer:TexturePackerJsonImporter
+/processor:TexturePackerProcessor
+/processorParam:Version=6.1.1.0
+/build:SpriteSheetDefinitions/BottleSpriteSheet.json
+
+#begin SpriteSheetDefinitions/DropletSpriteSheet.json
+/importer:TexturePackerJsonImporter
+/processor:TexturePackerProcessor
+/processorParam:Version=6.1.1.0
+/build:SpriteSheetDefinitions/DropletSpriteSheet.json
+
 #begin SpriteSheetDefinitions/OrbSpriteSheet.json
 /importer:TexturePackerJsonImporter
 /processor:TexturePackerProcessor
@@ -37,6 +49,32 @@
 /processor:TexturePackerProcessor
 /processorParam:Version=6.1.1.0
 /build:SpriteSheetDefinitions/SunnySpriteSheet.json
+
+#begin SpriteSheets/BottleSpriteSheet.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.6.1
+/build:SpriteSheets/BottleSpriteSheet.png
+
+#begin SpriteSheets/DropletSpriteSheet.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.6.1
+/build:SpriteSheets/DropletSpriteSheet.png
 
 #begin SpriteSheets/OrbSpriteSheet.png
 /importer:TextureImporter

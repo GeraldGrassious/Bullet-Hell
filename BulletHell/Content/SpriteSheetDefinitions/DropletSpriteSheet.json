@@ -1,0 +1,33 @@
+{
+    "textures": [
+        {
+            "filename": "../SpriteSheets/BottleSpriteSheet.png",
+            "frames": {
+                "Drop 0": {
+                    "frame": {"x": 0, "y": 0, "w": 16, "h": 16}
+                },
+
+                "Drop 1": {
+                    "frame": {"x": 0, "y": 16, "w": 16, "h": 16}
+                },
+
+                "Drop 2": {
+                    "frame": {"x": 16, "y": 0, "w": 16, "h": 16}
+                },
+
+                "Drop 3": {
+                    "frame": {"x": 16, "y": 16, "w": 16, "h": 16}
+                },
+
+                "Drop 4": {
+                    "frame": {"x": 32, "y": 0, "w": 16, "h": 16}
+                }
+
+            }
+        }
+    ],
+    "meta": {
+        "dataformat": "monogame-extended",
+        "version": "1.2"
+    }
+}
