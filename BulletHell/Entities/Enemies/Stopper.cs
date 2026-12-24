@@ -135,7 +135,6 @@ public sealed class Stopper : Entity, IEnemy, IDamageable, IDamageDealer
 
     private float GenerateNextTeleportTime()
     {
-        // return _random.NextSingle() * (MaximumTeleportTime - MinimumTeleportTime) + MinimumTeleportTime;
-        return 2f;
+        return _random.NextSingle() * (MaximumTeleportTime - MinimumTeleportTime) + MinimumTeleportTime;
     }
 }

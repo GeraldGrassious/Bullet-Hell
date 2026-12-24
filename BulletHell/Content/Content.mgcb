@@ -50,6 +50,12 @@
 /processorParam:Version=6.1.1.0
 /build:SpriteSheetDefinitions/SunnySpriteSheet.json
 
+#begin SpriteSheetDefinitions/VendingMachineSpriteSheet.json
+/importer:TexturePackerJsonImporter
+/processor:TexturePackerProcessor
+/processorParam:Version=6.1.1.0
+/build:SpriteSheetDefinitions/VendingMachineSpriteSheet.json
+
 #begin SpriteSheets/BottleSpriteSheet.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -127,6 +133,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.6.1
 /build:SpriteSheets/SunnySpriteSheet.png
+
+#begin SpriteSheets/VendingMachineSpriteSheet.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.6.1
+/build:SpriteSheets/VendingMachineSpriteSheet.png
 
 #begin Textures/OntarioInternetCoverage.png
 /importer:TextureImporter
