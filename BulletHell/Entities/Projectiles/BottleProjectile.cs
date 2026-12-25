@@ -8,13 +8,11 @@ using MonoGame.Extended;
 using MonoGame.Extended.Collisions;
 using System.Diagnostics.CodeAnalysis;
 using System.Collections.Generic;
-using MonoGame.Extended.ECS;
-using MonoGame.Extended.Collisions.Layers;
 using BulletHell.EntityComponents;
 
 namespace BulletHell.Entities.Projectiles;
 
-public sealed class BottleProjectile : AnimatedEntity, IProjectile, IDamageDealer
+public sealed class BottleProjectile : StaticProjectile, IProjectile, IDamageDealer
 {
     public bool IsAlive { get; set; } = true;
     public float Damage { get; set; } = 50f;
@@ -29,8 +27,8 @@ public sealed class BottleProjectile : AnimatedEntity, IProjectile, IDamageDeale
             base.Rotation = value;
             (float sin, float cos) = MathF.SinCos(base.Rotation);
 
-            _sin = sin;
-            _cos = cos;
+            Sin = sin;
+            Cos = cos;
         }
     }
 
@@ -39,8 +37,6 @@ public sealed class BottleProjectile : AnimatedEntity, IProjectile, IDamageDeale
     private TextureManager _textureManager;
     private CollisionWorld2D _world;
     private LayerNames _dropletLayer;
-    private float _sin;
-    private float _cos;
     private float _timeUntilSplit = 1.5f;
     private bool _hasSplit = false;
     private readonly List<DropletProjectile> _droplets = [];
@@ -63,8 +59,8 @@ public sealed class BottleProjectile : AnimatedEntity, IProjectile, IDamageDeale
 
         (float sin, float cos) = MathF.SinCos(rotation);
 
-        _sin = sin;
-        _cos = cos;
+        Sin = sin;
+        Cos = cos;
     }
 
     public override void Update(GameTime gameTime)
@@ -75,7 +71,7 @@ public sealed class BottleProjectile : AnimatedEntity, IProjectile, IDamageDeale
         {
             float maxMoveDistance = MovementSpeed * deltaTime;
 
-            Position += new Vector2(maxMoveDistance * _cos, maxMoveDistance * _sin);
+            Position += new Vector2(maxMoveDistance * Cos, maxMoveDistance * Sin);
             CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
         }
         else

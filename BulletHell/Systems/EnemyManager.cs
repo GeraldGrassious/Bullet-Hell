@@ -7,21 +7,19 @@ using BulletHell.Entities.Enemies;
 using BulletHell.Entities.Tools;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Dynamic;
-using BulletHell.EntityComponents;
 
 namespace BulletHell.Systems;
 
 public sealed class EnemyManager(EntityBase player, TextureManager textureManager, CollisionWorld2D world)
 {
     public List<EntityBase> Enemies { get; private set; } = [];
-    private const float SpawnTimer = 200f;
+    private const float SpawnTimer = 5f;
     private const int Offset = 300;
     private readonly EntityBase _player = player;
     private readonly TextureManager _textureManager = textureManager;
     private readonly CollisionWorld2D _world = world;
     private readonly Random _random = new();
-    private float _timeSinceSpawn = 201f;
+    private float _timeSinceSpawn = 0f;
 
     public void Update(GameTime gameTime)
     {
@@ -43,7 +41,7 @@ public sealed class EnemyManager(EntityBase player, TextureManager textureManage
 
             // var newEnemy = new Stopper(_textureManager, new(100, 100)) { Target = _player };
 
-            var newEnemy = new VendingMachine(_textureManager, new(100, 100), _world) { Target = _player };
+            var newEnemy = SpawnNewEnemy();
 
             newEnemy.AddToCollisionWorld(_world, LayerNames.Enemies);
 
@@ -80,5 +78,24 @@ public sealed class EnemyManager(EntityBase player, TextureManager textureManage
         {
             enemy.ProcessCollisions(_world);
         }
+    }
+
+    private EntityBase SpawnNewEnemy()
+    {
+        Vector2 spawnLocation = _player.Center + new Vector2(TargetTools.MakeTeleportDistanceValid(_random.Next(-300, 300), 225f), TargetTools.MakeTeleportDistanceValid(_random.Next(-300, 300), 225f));
+
+        double percent = _random.NextDouble();
+
+        if (percent < 0.2)
+        {
+            return new Stopper(_textureManager, spawnLocation) { Target = _player };
+        }
+
+        if (percent < 0.5)
+        {
+            return new VendingMachine(_textureManager, spawnLocation, _world) { Target = _player };
+        }
+
+        return new Spinny(_textureManager, spawnLocation, _world) { Target = _player };
     }
 }

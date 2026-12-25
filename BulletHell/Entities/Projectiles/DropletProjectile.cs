@@ -11,7 +11,7 @@ using BulletHell.EntityComponents;
 
 namespace BulletHell.Entities.Projectiles;
 
-public sealed class DropletProjectile : AnimatedEntity, IProjectile, IDamageDealer
+public sealed class DropletProjectile : StaticProjectile, IProjectile, IDamageDealer
 {
     public bool IsAlive { get; set; } = true;
     public float Damage { get; set; } = 10f;
@@ -26,13 +26,10 @@ public sealed class DropletProjectile : AnimatedEntity, IProjectile, IDamageDeal
             base.Rotation = value;
             (float sin, float cos) = MathF.SinCos(base.Rotation);
 
-            _sin = sin;
-            _cos = cos;
+            Sin = sin;
+            Cos = cos;
         }
     }
-
-    private float _sin;
-    private float _cos;
 
     public DropletProjectile(TextureManager textureManager, Vector2 position)
         : base(textureManager.SpriteSheets[SpriteSheetNames.Droplet], position, null, 0, 100f, IDGenerator.NextID())
@@ -48,8 +45,8 @@ public sealed class DropletProjectile : AnimatedEntity, IProjectile, IDamageDeal
 
         (float sin, float cos) = MathF.SinCos(rotation);
 
-        _sin = sin;
-        _cos = cos;
+        Sin = sin;
+        Cos = cos;
     }
 
     public override void Update(GameTime gameTime)
@@ -57,7 +54,7 @@ public sealed class DropletProjectile : AnimatedEntity, IProjectile, IDamageDeal
         float deltaTime = gameTime.GetElapsedSeconds();
         float maxMoveDistance = MovementSpeed * deltaTime;
 
-        Position += new Vector2(maxMoveDistance * _cos, maxMoveDistance * _sin);
+        Position += new Vector2(maxMoveDistance * Cos, maxMoveDistance * Sin);
         CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
 
         LifeTimer -= deltaTime;

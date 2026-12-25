@@ -9,7 +9,7 @@ using MonoGame.Extended.Collisions;
 
 namespace BulletHell.Entities.Projectiles;
 
-public sealed class OrbProjectile : AnimatedEntity, IProjectile, IDamageDealer
+public sealed class OrbProjectile : StaticProjectile, IProjectile, IDamageDealer
 {
     public bool IsAlive { get; set; } = true;
     public float Damage { get; set; } = 10f;
@@ -24,13 +24,10 @@ public sealed class OrbProjectile : AnimatedEntity, IProjectile, IDamageDealer
             base.Rotation = value;
             (float sin, float cos) = MathF.SinCos(base.Rotation);
 
-            _sin = sin;
-            _cos = cos;
+            Sin = sin;
+            Cos = cos;
         }
     }
-
-    private float _sin;
-    private float _cos;
 
     public OrbProjectile(TextureManager textureManager, Vector2 position)
         : base(textureManager.SpriteSheets[SpriteSheetNames.Orb], position, null, 0, 200f, IDGenerator.NextID())
@@ -45,8 +42,8 @@ public sealed class OrbProjectile : AnimatedEntity, IProjectile, IDamageDealer
 
         (float sin, float cos) = MathF.SinCos(rotation);
 
-        _sin = sin;
-        _cos = cos;
+        Sin = sin;
+        Cos = cos;
     }
 
     public override void Update(GameTime gameTime)
@@ -54,7 +51,7 @@ public sealed class OrbProjectile : AnimatedEntity, IProjectile, IDamageDealer
         float deltaTime = gameTime.GetElapsedSeconds();
         float maxMoveDistance = MovementSpeed * deltaTime;
 
-        Position += new Vector2(maxMoveDistance * _cos, maxMoveDistance * _sin);
+        Position += new Vector2(maxMoveDistance * Cos, maxMoveDistance * Sin);
         CollisionActor.Shape = RotatableCollisionActor.UpdateShape(Position, Size, Rotation);
 
         LifeTimer -= deltaTime;
