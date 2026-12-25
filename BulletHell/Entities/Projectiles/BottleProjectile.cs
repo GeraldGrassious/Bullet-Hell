@@ -14,24 +14,6 @@ namespace BulletHell.Entities.Projectiles;
 
 public sealed class BottleProjectile : StaticProjectile, IProjectile, IDamageDealer
 {
-    public bool IsAlive { get; set; } = true;
-    public float Damage { get; set; } = 50f;
-    public float LifeTimer { get; set; } = 6.5f;
-    public LayerNames TargetLayer { get; set; }
-
-    public override required float Rotation 
-    { 
-        get => base.Rotation; 
-        set 
-        {
-            base.Rotation = value;
-            (float sin, float cos) = MathF.SinCos(base.Rotation);
-
-            Sin = sin;
-            Cos = cos;
-        }
-    }
-
     private const float AnglePerDroplet = MathF.PI / 6f;
     private const float InitialDropletAngle = MathF.PI / 3f;
     private TextureManager _textureManager;
@@ -42,7 +24,7 @@ public sealed class BottleProjectile : StaticProjectile, IProjectile, IDamageDea
     private readonly List<DropletProjectile> _droplets = [];
 
     public BottleProjectile(TextureManager textureManager, Vector2 position, CollisionWorld2D world, LayerNames dropletLayer)
-        : base(textureManager.SpriteSheets[SpriteSheetNames.Bottle], position, null, 0, 75f, IDGenerator.NextID())
+        : base(textureManager.SpriteSheets[SpriteSheetNames.Bottle], position, null, 75f, IDGenerator.NextID(), 50f, 6.5f)
     {
         AnimatedSprite.SetAnimation("Spray");
 
@@ -53,14 +35,13 @@ public sealed class BottleProjectile : StaticProjectile, IProjectile, IDamageDea
 
     [SetsRequiredMembers]
     public BottleProjectile(TextureManager textureManager, Vector2 position, CollisionWorld2D world, LayerNames dropletLayer, float rotation)
-        : this(textureManager, position, world, dropletLayer)
+        : base(textureManager.SpriteSheets[SpriteSheetNames.Bottle], position, null, rotation, 75f, IDGenerator.NextID(), 50f, 6.5f)
     {
-        Rotation = rotation;
+        AnimatedSprite.SetAnimation("Spray");
 
-        (float sin, float cos) = MathF.SinCos(rotation);
-
-        Sin = sin;
-        Cos = cos;
+        _textureManager = textureManager;
+        _world = world;
+        _dropletLayer = dropletLayer; 
     }
 
     public override void Update(GameTime gameTime)
