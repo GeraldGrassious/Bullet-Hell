@@ -23,17 +23,7 @@ public sealed class BottleProjectile : StaticProjectile, IProjectile, IDamageDea
     private bool _hasSplit = false;
     private readonly List<DropletProjectile> _droplets = [];
 
-    public BottleProjectile(TextureManager textureManager, Vector2 position, CollisionWorld2D world, LayerNames dropletLayer)
-        : base(textureManager.SpriteSheets[SpriteSheetNames.Bottle], position, null, 75f, IDGenerator.NextID(), 50f, 6.5f)
-    {
-        AnimatedSprite.SetAnimation("Spray");
-
-        _textureManager = textureManager;
-        _world = world;
-        _dropletLayer = dropletLayer;
-    }
-
-    [SetsRequiredMembers]
+    // [SetsRequiredMembers]
     public BottleProjectile(TextureManager textureManager, Vector2 position, CollisionWorld2D world, LayerNames dropletLayer, float rotation)
         : base(textureManager.SpriteSheets[SpriteSheetNames.Bottle], position, null, rotation, 75f, IDGenerator.NextID(), 50f, 6.5f)
     {

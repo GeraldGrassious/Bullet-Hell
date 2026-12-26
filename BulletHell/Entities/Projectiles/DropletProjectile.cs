@@ -13,29 +13,15 @@ namespace BulletHell.Entities.Projectiles;
 
 public sealed class DropletProjectile : StaticProjectile, IProjectile, IDamageDealer
 {
-    public DropletProjectile(TextureManager textureManager, Vector2 position)
-        : base(textureManager.SpriteSheets[SpriteSheetNames.Droplet], position, null, 100f, IDGenerator.NextID(), 10f, 5f)
-    {
-        AnimatedSprite.SetAnimation("Drop");
-    }
-
-    [SetsRequiredMembers]
+    // [SetsRequiredMembers]
     public DropletProjectile(TextureManager textureManager, Vector2 position, float rotation)
         : base(textureManager.SpriteSheets[SpriteSheetNames.Droplet], position, null, rotation, 100f, IDGenerator.NextID(), 10f, 5f)
     {
         AnimatedSprite.SetAnimation("Drop");
     }
 
-    public override void ProcessCollisions(CollisionWorld2D world)
+    protected override void ProcessIntersection(ICollisionActor actor)
     {
-        foreach (var actor in world.QueryCandidates(CollisionActor, TargetLayer.ToString()))
-        {
-            if (CollisionActor.Shape.Intersects(actor.Shape))
-            {
-                CollisionTools.TryProjectileDamageEffectTarget(this, actor, new(StatusEffects.Slowness, 1.1f, 3f));
-
-                break;
-            }
-        }
+        CollisionTools.TryProjectileDamageEffectTarget(this, actor, new(StatusEffects.Slowness, 1.1f, 3f));
     }
 }

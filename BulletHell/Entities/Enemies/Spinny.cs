@@ -25,6 +25,7 @@ public sealed class Spinny : AnimatedEntity, IEnemy, IDamageable
     private readonly Random _random = new();
     private const float RotationRate = MathF.PI / 1.5f;
     private const float TeleportDistance = 150f;
+    private const float MaximumTeleportDistance = 350f;
     private const float MinimumTeleportDistance = 225f;
     private bool _teleporting = false;
     private float _teleportingTimer = 0f;
@@ -149,12 +150,10 @@ public sealed class Spinny : AnimatedEntity, IEnemy, IDamageable
     {
         if (_teleportingTimer >= 1f)
         {
-            float teleportX = TargetTools.MakeTeleportDistanceValid(_random.Next(-300, 300), MinimumTeleportDistance);
-            float teleportY = TargetTools.MakeTeleportDistanceValid(_random.Next(-300, 300), MinimumTeleportDistance);
             AnimatedSprite.SetAnimation("Unbrighten");
             _ring.SetAnimation("Unbrighten");
 
-            Position += new Vector2(teleportX, teleportY);
+            Position = TargetTools.GetRandomPosition(Target!.Center, MinimumTeleportDistance, MaximumTeleportDistance);
         }
     }
 }

@@ -17,7 +17,7 @@ public abstract class StaticProjectile : AnimatedEntity, IProjectile, IDamageDea
     public float LifeTimer { get; set; } = 10f;
     public LayerNames TargetLayer { get; set; }
 
-    public override required float Rotation 
+    public override float Rotation 
     { 
         get => base.Rotation; 
         set 
@@ -33,17 +33,11 @@ public abstract class StaticProjectile : AnimatedEntity, IProjectile, IDamageDea
     protected float Sin;
     protected float Cos;
 
-    public StaticProjectile(SpriteSheet spriteSheet, Vector2 position, Vector2? size, float movementSpeed, int id, float damage, float lifeTimer)
-        : base(spriteSheet, position, size, 0, movementSpeed, id)
+    public StaticProjectile(SpriteSheet spriteSheet, Vector2 position, Vector2? size, float rotation, float movementSpeed, int id, float damage, float lifeTimer)
+        : base(spriteSheet, position, size, rotation, movementSpeed, id)
     {
         Damage = damage;
         LifeTimer = lifeTimer;
-    }
-
-    public StaticProjectile(SpriteSheet spriteSheet, Vector2 position, Vector2? size, float rotation, float movementSpeed, int id, float damage, float lifeTimer)
-        : this(spriteSheet, position, size, movementSpeed, id, damage, lifeTimer)
-    {
-        Rotation = rotation;
     }
 
     public override void Update(GameTime gameTime)
@@ -77,10 +71,15 @@ public abstract class StaticProjectile : AnimatedEntity, IProjectile, IDamageDea
         {
             if (CollisionActor.Shape.Intersects(actor.Shape))
             {
-                CollisionTools.TryProjectileDamageTarget(this, actor);
+                ProcessIntersection(actor);
 
                 break;
             }
         }
+    }
+
+    protected virtual void ProcessIntersection(ICollisionActor actor)
+    {
+        CollisionTools.TryProjectileDamageTarget(this, actor);
     }
 }

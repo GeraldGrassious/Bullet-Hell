@@ -14,6 +14,8 @@ public sealed class EnemyManager(EntityBase player, TextureManager textureManage
 {
     public List<EntityBase> Enemies { get; private set; } = [];
     private const float SpawnTimer = 5f;
+    private const float MinimumSpawnDistance = 225f;
+    private const float MaximumSpawnDistance = 350f;
     private const int Offset = 300;
     private readonly EntityBase _player = player;
     private readonly TextureManager _textureManager = textureManager;
@@ -82,7 +84,7 @@ public sealed class EnemyManager(EntityBase player, TextureManager textureManage
 
     private EntityBase SpawnNewEnemy()
     {
-        Vector2 spawnLocation = _player.Center + new Vector2(TargetTools.MakeTeleportDistanceValid(_random.Next(-300, 300), 225f), TargetTools.MakeTeleportDistanceValid(_random.Next(-300, 300), 225f));
+        Vector2 spawnLocation = TargetTools.GetRandomPosition(_player.Center, MinimumSpawnDistance, MaximumSpawnDistance);
 
         double percent = _random.NextDouble();
 

@@ -1,19 +1,26 @@
+using System;
+using Microsoft.Xna.Framework;
+using MonoGame.Extended;
+
 namespace BulletHell.Entities.Tools;
 
 public static class TargetTools
 {
-    public static float MakeTeleportDistanceValid(float teleportDistance, float minimumTeleportDistance)
+    private static readonly Random _random = new();
+
+    public static Vector2 GetRandomPosition(float minimumDistance, float maximumDistance)
     {
-        if (teleportDistance < 0 && teleportDistance > -minimumTeleportDistance)
-        {
-            teleportDistance = -minimumTeleportDistance;
-        }
+        float angle = _random.NextAngle();
+        
+        float distance = _random.NextSingle(minimumDistance, maximumDistance);
 
-        if (teleportDistance > 0 && teleportDistance < minimumTeleportDistance)
-        {
-            teleportDistance = minimumTeleportDistance;
-        }
+        (float sin, float cos) = MathF.SinCos(angle);
 
-        return teleportDistance;
+        return new Vector2(cos * distance, sin * distance);
+    }
+
+    public static Vector2 GetRandomPosition(Vector2 center, float minimumDistance, float maximumDistance)
+    {
+        return GetRandomPosition(minimumDistance, maximumDistance) + center;
     }
 }
