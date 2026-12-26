@@ -6,7 +6,6 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
 using MonoGame.Extended;
 using MonoGame.Extended.Collisions;
-using System.Diagnostics.CodeAnalysis;
 using System.Collections.Generic;
 using BulletHell.EntityComponents;
 
@@ -16,9 +15,9 @@ public sealed class BottleProjectile : StaticProjectile, IProjectile, IDamageDea
 {
     private const float AnglePerDroplet = MathF.PI / 6f;
     private const float InitialDropletAngle = MathF.PI / 3f;
-    private TextureManager _textureManager;
-    private CollisionWorld2D _world;
-    private LayerNames _dropletLayer;
+    private readonly TextureManager _textureManager;
+    private readonly CollisionWorld2D _world;
+    private readonly LayerNames _dropletLayer;
     private float _timeUntilSplit = 1.5f;
     private bool _hasSplit = false;
     private readonly List<DropletProjectile> _droplets = [];

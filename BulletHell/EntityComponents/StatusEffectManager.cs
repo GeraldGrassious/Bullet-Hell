@@ -6,18 +6,19 @@ namespace BulletHell.EntityComponents;
 
 public enum StatusEffects
 {
-    Slowness
+    Slowness,
+    ReversedControls
 }
 
 public record StatusEffectInfo
 {
-    public StatusEffects StatusEffect { get; }
+    public StatusEffects Effect { get; }
     public float Strength { get; }
     public float Duration { get; set; }
 
     public StatusEffectInfo(StatusEffects statusEffect, float strength, float duration)
     {
-        StatusEffect = statusEffect;
+        Effect = statusEffect;
         Strength = strength;
         Duration = duration;
     }
@@ -65,9 +66,15 @@ public sealed class StatusEffectManager
 
         foreach (var statusEffect in _currentStatusEffectsInfo)
         {
-            if (statusEffect.StatusEffect == StatusEffects.Slowness)
+            switch (statusEffect.Effect)
             {
-                multiplier /= statusEffect.Strength;
+                case StatusEffects.Slowness:
+                    multiplier /= statusEffect.Strength;
+                    break;
+
+                case StatusEffects.ReversedControls:
+                    multiplier *= -1;
+                    break;
             }
         }
 
